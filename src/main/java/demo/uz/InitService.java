@@ -22,4 +22,44 @@ public class InitService {
         }
 
     }
+
+
+
+    public void initTestStudent(String login){
+        ProfileRepository profileRepository = new ProfileRepository();
+        Profile profile = profileRepository.getByLogin(login);
+        if (profile==null){
+            Profile student = new Profile();
+            student.setName(" odilbek");
+            student.setSurname("dehqonboyev");
+            student.setLogin(login);
+            student.setPassword(MD5Utill.MD5hash("ozodbek0017"));
+            student.setPhone("998953190017");
+            student.setStatus(ProfileStatus.ACTIVE);
+            student.setRole(ProfileRole.STUDENT);
+            student.setCreatedData(LocalDateTime.now());
+
+            profileRepository.created(student);
+        }
+
+    }
+
+    public void initTestStuff(String login){
+        ProfileRepository profileRepository = new ProfileRepository();
+        Profile profile = profileRepository.getByLogin(login);
+        if (profile==null){
+            Profile student = new Profile();
+            student.setName(" salomatxon");
+            student.setSurname("dehqonboyeva");
+            student.setLogin(login);
+            student.setPassword(MD5Utill.MD5hash("ozodbek0018"));
+            student.setPhone("998953190017");
+            student.setStatus(ProfileStatus.ACTIVE);
+            student.setRole(ProfileRole.STUFF);
+            student.setCreatedData(LocalDateTime.now());
+
+            profileRepository.created(student);
+        }
+
+    }
 }

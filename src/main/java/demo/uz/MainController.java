@@ -4,13 +4,15 @@ import java.util.Scanner;
 
 public class MainController {
     public void start() {
+        TableRepository tableRepository = new TableRepository();
+        InitService initService = new InitService();
+        initService.initTestStudent("FB1287750");
+        initService.initTestStuff("fa4549980");
+        tableRepository.createdTable();
+        initService.initAdmin("ad4549940");
         boolean loop = true;
         while (loop){
-            TableRepository tableRepository = new TableRepository();
-            tableRepository.createdTable();
             showMain();
-            InitService initService = new InitService();
-            initService.initAdmin("ad4549940");
             int action = getAction();
             switch (action){
                 case 1:
@@ -23,10 +25,10 @@ public class MainController {
                     //
                     break;
                 case 4:
-                    //
+                    login();
                     break;
                 case 5:
-                    //
+                    registration();
                     break;
                 case 0:
                     loop = false;
@@ -36,7 +38,35 @@ public class MainController {
             }
         }
     }
-    public static void showMain(){
+    public void registration() {
+        AuthService authService = new AuthService();
+        Scanner  scanner = new Scanner(System.in);
+        System.out.print("Enter Name :");
+        String name = scanner.next();
+
+        System.out.println("Enter Surname");
+        String surname = scanner.next();
+
+        System.out.println("Enter Login :");
+        String login = scanner.next();
+
+        System.out.println("Enter Password :");
+        String password = scanner.next();
+
+        System.out.println("Enter Phone :");
+        String phone = scanner.next();
+
+        Profile profile = new Profile();
+        profile.setName(name);
+        profile.setSurname(surname);
+        profile.setLogin(login);
+        profile.setPassword(password);
+        profile.setPhone(phone);
+
+    }
+
+
+    public  void showMain(){
         System.out.println("***Main***");
         System.out.println("1.BookList");
         System.out.println("2. Search");
@@ -46,10 +76,21 @@ public class MainController {
         System.out.println("0. Exit ");
     }
 
-    public static int getAction(){
+    public  int getAction(){
         Scanner scanner = new Scanner(System.in);
         System.out.println("Enter action :");
         return scanner.nextInt();
     }
-    
+
+    public  void login(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter Login :");
+        String login = scanner.next();
+
+        System.out.println("Enter password :");
+        String password = scanner.next();
+        AuthService authService = new AuthService();
+        authService.login(login,password);
+
+    }
 }
