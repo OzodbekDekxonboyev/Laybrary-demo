@@ -1,0 +1,44 @@
+
+*********************** Kutubhona & Library ************************
+
+- Kutubxonani boshqaradigan dasturiy ta'minot tuzing.
+- Dasturda quyidagi talablar bajarilishi kerak.
+
+1. Studentlar login bo'lib kirishi va o'zlariga kerakli kitoblarni ola bilishi kerak. Shuningdek studentlar sistemaga kirganidan keyin o'zlari olgan kitoblar ro'yhati,
+   topshirishi kerak bo'lgan kitoblar ro'yhatini ko'rsatish kerak.
+
+2. Yangi studentlar uchun ro'yhatdan o'tish imkoni bo'lishi kerak. Registratsiyadan faqat studentlar o'tishi mumkin.
+
+3. Ishgal qilgan studentlarni sistemada blocklash imkoni bo'lsin.
+
+4. Studentlar ro'yhatdan o'tmasdan oldin kitob qidirish imkoni ham bo'lsin.
+
+5. Kutubxona hodimlarida kitob qidirish, yangi kitob qo'shish, bor kitoblarni tahrirlash kabi imkoniyatlar bo'lishi kerak.
+
+6. Yangi kelgan hodimlarni sistemaga qo'shish imkoni bo'lsin.
+
+7. Hodimlarni sistemadagi barcha studentlar, kitoblar kabi ma'lumotlarni ko'ra bilishi kerak.
+
+8. Statistika bo'limida: qaysi student qancha kitob olgan, qaysi kitoblarni olgan,
+   hozirda studentlar qo'lidagi kitoblar, berilgan kitobni kimlar olgan va shu kabi ma'lumotlarni ko'rish imkoni bo'lsin.
+
+9. Password lar MD5 algoritmga asoslanib shifirlanib saqlanishi kerak.
+
+10. Student sistemaga kirganidan keyin unga darhol qaytarishi kerak bo'lgan kitoblari ro'yhati ko'rsatilsin.
+
+     Menu quyidagicha bo'lishi kerak.
+
+Book
+    id, title, author, category, publishDate, availableDay, visible, createdDate
+
+Category
+    id, name (unique), createdDate, visible
+
+TakenBook
+    id, studentId, bookId, createdDate, Status(TOOK,RETURNED),note
+
+Profile
+    id, name, surname, login (unique), password, phone, status, role, createdDate
+
+Profile Roles
+    STUDENT,STAFF,ADMIN
