@@ -9,6 +9,8 @@ public class MainController {
             TableRepository tableRepository = new TableRepository();
             tableRepository.createdTable();
             showMain();
+            InitService initService = new InitService();
+            initService.initAdmin("ad4549940");
             int action = getAction();
             switch (action){
                 case 1:
@@ -49,4 +51,5 @@ public class MainController {
         System.out.println("Enter action :");
         return scanner.nextInt();
     }
+    
 }
