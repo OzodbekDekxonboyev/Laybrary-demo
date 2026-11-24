@@ -42,3 +42,11 @@ Profile
 
 Profile Roles
     STUDENT,STAFF,ADMIN
+
+
+1 .  BookList (id, title, author, category)
+
+2. Search (id, title, author, category)
+
+3. Bycategory (№, id, name)
+

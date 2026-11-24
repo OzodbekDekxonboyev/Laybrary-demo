@@ -4,5 +4,6 @@ public class Main {
 
        MainController mainController = new MainController();
        mainController.start();
+        System.out.println("datur yakunlandi ");
     }
 }
