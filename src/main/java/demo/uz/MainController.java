@@ -6,8 +6,6 @@ public class MainController {
     public void start() {
         TableRepository tableRepository = new TableRepository();
         InitService initService = new InitService();
-        initService.initTestStudent("FB1287750");
-        initService.initTestStuff("fa4549980");
         tableRepository.createdTable();
         initService.initAdmin("ad4549940");
         boolean loop = true;
@@ -57,12 +55,12 @@ public class MainController {
         String phone = scanner.next();
 
         Profile profile = new Profile();
-        profile.setName(name);
-        profile.setSurname(surname);
-        profile.setLogin(login);
-        profile.setPassword(password);
-        profile.setPhone(phone);
-
+        profile.setName(name.trim());
+        profile.setSurname(surname.trim());
+        profile.setLogin(login.trim());
+        profile.setPassword(password.trim());
+        profile.setPhone(phone.trim());
+        authService.registration(profile);
     }
 
 
