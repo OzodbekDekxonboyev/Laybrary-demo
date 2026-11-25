@@ -3,7 +3,7 @@ package demo.uz;
 import demo.uz.controller.MainController;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
 
        MainController mainController = new MainController();
        mainController.start();

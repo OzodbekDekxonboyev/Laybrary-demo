@@ -1,11 +1,9 @@
 package demo.uz.controller;
 
-import java.util.Scanner;
 
-public class StuffController {
+import static demo.uz.conteiner.ComponentConteiner.scannerNumber;
 
-    private  Scanner scanner;
-
+public class CategoryController {
     public void start() {
         boolean loop = true;
         while (loop){
@@ -18,6 +16,15 @@ public class StuffController {
                 case 2:
                     ///
                     break;
+                case 3:
+                    //
+                    break;
+                case 4:
+
+                    break;
+                case 5:
+
+                    break;
                 case 0:
                     loop = false;
                     break;
@@ -28,14 +35,15 @@ public class StuffController {
     }
 
     public  void showMain(){
-        System.out.println("***  Main  ***");
-        System.out.println("1. Book ");
-        System.out.println("2. Student");
+        System.out.println("*** Category ***");
+        System.out.println("1.Category List ");
+        System.out.println("2. Delete category");
+        System.out.println("3. Add category ");
         System.out.println("0. Exit ");
     }
 
     public  int getAction(){
         System.out.println("Enter action :");
-        return scanner.nextInt();
+        return scannerNumber.nextInt();
     }
 }

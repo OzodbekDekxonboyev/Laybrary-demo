@@ -9,9 +9,8 @@ import demo.uz.repository.ProfileRepository;
 import java.time.LocalDateTime;
 
 public class InitService {
-
+    private final ProfileRepository profileRepository = new ProfileRepository();
     public void initAdmin(String login){
-        ProfileRepository profileRepository = new ProfileRepository();
         Profile profile = profileRepository.getByLogin(login);
         if (profile==null){
             Profile admin = new Profile();
@@ -61,7 +60,7 @@ public class InitService {
             student.setPassword(MD5Utill.MD5hash("ozodbek0018"));
             student.setPhone("998953190017");
             student.setStatus(ProfileStatus.ACTIVE);
-            student.setRole(ProfileRole.STUFF);
+            student.setRole(ProfileRole.STAFF);
             student.setCreatedData(LocalDateTime.now());
 
             profileRepository.created(student);

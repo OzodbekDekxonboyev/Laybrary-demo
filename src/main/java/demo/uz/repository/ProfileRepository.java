@@ -7,11 +7,10 @@ import demo.uz.enums.ProfileStatus;
 import java.sql.*;
 
 public class ProfileRepository {
-    Connection connection = ConnectionRepository.getConnection();
     public Profile getByLogin(String login ){
         String sql = "select * from profile where login=?";
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+        try (Connection connection = ConnectionRepository.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1,login);
             ResultSet resultSet = preparedStatement.executeQuery();
             if(resultSet.next()){
@@ -30,20 +29,13 @@ public class ProfileRepository {
             }
         } catch (SQLException e) {
             e.printStackTrace();
-        }finally {
-            try {
-                connection.close();
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-
         }
         return null;
     }
     public int created(Profile profile){
         String sql = " insert into profile(name,surname,login,password,phone ,status,role,created_data) values(?,?,?,?,?,?,?,?) ";
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+        try (Connection connection = ConnectionRepository.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1,profile.getName());
             preparedStatement.setString(2,profile.getSurname());
             preparedStatement.setString(3,profile.getLogin());
@@ -56,12 +48,6 @@ public class ProfileRepository {
             return effectedRows;
         } catch (SQLException e) {
             e.printStackTrace();
-        }finally {
-            try {
-                connection.close();
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
         }
         return 0;
     }

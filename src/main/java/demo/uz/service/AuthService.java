@@ -2,23 +2,22 @@ package demo.uz.service;
 
 import demo.uz.utill.MD5Utill;
 import demo.uz.Profile;
-import demo.uz.controller.AdminController;
 import demo.uz.controller.StudentController;
-import demo.uz.controller.StuffController;
 import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
-import demo.uz.repository.ProfileRepository;
 
 import java.time.LocalDateTime;
 
+import static demo.uz.conteiner.ComponentConteiner.*;
+
 public class AuthService {
-    private ProfileRepository profileRepository;
 
     public  void login(String login , String password){
         Profile profile =  profileRepository.getByLogin(login);
 
         if(profile==null){
             System.out.println("Login yoki Password xato !");
+            return;
         }
 
         String hashcode = MD5Utill.MD5hash(password);
@@ -28,19 +27,16 @@ public class AuthService {
 
         if (!profile.getStatus().equals(ProfileStatus.ACTIVE)){
             System.out.println("Status mos emas !");
+            return;
         }
 
         if (profile.getRole().equals(ProfileRole.STUDENT)){
             StudentController studentController = new StudentController();
             studentController.start();
         } else if (profile.getRole().equals(ProfileRole.ADMIN)) {
-            AdminController adminController = new AdminController();
             adminController.start();
         }else {
-            StuffController stuffController = new StuffController();
-            stuffController.start();
-
-
+            staffController.start();
         }
 
     }
@@ -69,6 +65,7 @@ public class AuthService {
 
 
     }
+
     public boolean  isValide(Profile profile){
         if (profile.getName()==null || profile.getName().isBlank()||profile.getName().length()<2){
             System.out.println("Name is wrong ");
@@ -96,7 +93,7 @@ public class AuthService {
     public boolean isValidPhone(String  input ){
         char []  arr = input.toCharArray();
         for(char c : arr){
-            if (Character.isDigit(c)){
+            if (!Character.isDigit(c)){
                 return false;
             }
         }

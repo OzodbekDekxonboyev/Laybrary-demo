@@ -15,14 +15,18 @@ public class TableRepository {
                 "role varchar(15) not null," +
                 "created_data timestamp  default now())";
 
+        Connection connection = ConnectionRepository.getConnection();
         try {
-            Connection connection = ConnectionRepository.getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            preparedStatement.executeUpdate();
-
-            connection.close();
+            Statement statement = connection.createStatement();
+            statement.executeUpdate(sql);
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            try {
+                connection.close();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 }

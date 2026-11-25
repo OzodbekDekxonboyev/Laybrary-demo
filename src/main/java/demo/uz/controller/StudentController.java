@@ -2,8 +2,9 @@ package demo.uz.controller;
 
 import java.util.Scanner;
 
+import static demo.uz.conteiner.ComponentConteiner.*;
+
 public class StudentController {
-    private Scanner scanner;
     public void start() {
         boolean loop = true;
         while (loop){
@@ -33,6 +34,7 @@ public class StudentController {
             }
         }
     }
+
     public void  showMain(){
         System.out.println("***Student Book***");
         System.out.println("1. Book List ");
@@ -46,7 +48,7 @@ public class StudentController {
 
     public  int  getAction(){
         System.out.print("Enter Action");
-        return scanner.nextInt();
+        return scannerTxt.nextInt();
 
     }
 }

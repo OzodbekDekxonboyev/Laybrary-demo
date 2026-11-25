@@ -2,8 +2,9 @@ package demo.uz.controller;
 
 import java.util.Scanner;
 
+import static demo.uz.conteiner.ComponentConteiner.*;
+
 public class AdminController {
-    private Scanner scannerNumber;
 
     public void start() {
         boolean loop = true;
@@ -15,7 +16,7 @@ public class AdminController {
 
                     break;
                 case 2:
-                    ///
+                    categoryController.start();
                     break;
                 case 3:
                     //
