@@ -1,7 +1,7 @@
 package demo.uz.controller;
 
 
-import static demo.uz.conteiner.ComponentConteiner.scannerNumber;
+import static demo.uz.conteiner.ComponentConteiner.*;
 
 public class CategoryController {
     public void start() {
@@ -17,13 +17,7 @@ public class CategoryController {
                     ///
                     break;
                 case 3:
-                    //
-                    break;
-                case 4:
-
-                    break;
-                case 5:
-
+                    addCategory();
                     break;
                 case 0:
                     loop = false;
@@ -45,5 +39,12 @@ public class CategoryController {
     public  int getAction(){
         System.out.println("Enter action :");
         return scannerNumber.nextInt();
+    }
+
+    public void addCategory(){
+        System.out.print("Enter Title :");
+        String title = scannerTxt.next();
+        category.setTitle(title);
+        categoryService.create(category);
     }
 }

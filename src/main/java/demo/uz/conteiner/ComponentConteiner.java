@@ -1,12 +1,15 @@
 package demo.uz.conteiner;
 
-import demo.uz.Profile;
+import demo.uz.dto.Category;
+import demo.uz.dto.Profile;
 import demo.uz.controller.AdminController;
 import demo.uz.controller.CategoryController;
 import demo.uz.controller.StaffController;
+import demo.uz.repository.CategoryRepository;
 import demo.uz.repository.ProfileRepository;
 import demo.uz.repository.TableRepository;
 import demo.uz.service.AuthService;
+import demo.uz.service.CategoryService;
 import demo.uz.service.InitService;
 
 import java.util.Scanner;
@@ -23,4 +26,7 @@ public class ComponentConteiner {
     public static StaffController staffController = new StaffController();
 
     public static CategoryController categoryController = new CategoryController();
+    public static CategoryService categoryService = new CategoryService();
+    public static Category category= new Category();
+    public static CategoryRepository categoryRepository = new CategoryRepository();
 }

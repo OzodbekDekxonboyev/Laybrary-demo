@@ -4,7 +4,7 @@ import java.sql.*;
 
 public class TableRepository {
     public void createdTable(){
-        String sql = "create table if not exists profile(" +
+        String profile  = "create table if not exists profile(" +
                 " id serial primary key, " +
                 "name varchar(25) not null, " +
                 "surname varchar(25) not null, " +
@@ -14,7 +14,17 @@ public class TableRepository {
                 "status varchar(15) not null," +
                 "role varchar(15) not null," +
                 "created_data timestamp  default now())";
+        executeTable(profile);
 
+        String category = "create table if not exists category(" +
+                "id serial primary key " +
+                ", title varchar(25)," +
+                "created_data timestamp default now()," +
+                "visible boolean default true)";
+
+
+    }
+    public  void executeTable(String sql){
         Connection connection = ConnectionRepository.getConnection();
         try {
             Statement statement = connection.createStatement();
@@ -27,6 +37,8 @@ public class TableRepository {
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }
+
         }
     }
+
 }

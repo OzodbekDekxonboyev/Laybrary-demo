@@ -1,12 +1,6 @@
 package demo.uz.controller;
 
 import demo.uz.conteiner.ComponentConteiner;
-import demo.uz.service.AuthService;
-import demo.uz.service.InitService;
-import demo.uz.Profile;
-import demo.uz.repository.TableRepository;
-
-import java.util.Scanner;
 
 import static demo.uz.conteiner.ComponentConteiner.*;
 

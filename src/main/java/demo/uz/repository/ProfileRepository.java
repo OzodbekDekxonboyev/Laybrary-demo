@@ -1,6 +1,6 @@
 package demo.uz.repository;
 
-import demo.uz.Profile;
+import demo.uz.dto.Profile;
 import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
 

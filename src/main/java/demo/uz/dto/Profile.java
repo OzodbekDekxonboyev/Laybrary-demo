@@ -1,4 +1,4 @@
-package demo.uz;
+package demo.uz.dto;
 
 import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
