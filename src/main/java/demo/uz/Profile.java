@@ -1,5 +1,8 @@
 package demo.uz;
 
+import demo.uz.enums.ProfileRole;
+import demo.uz.enums.ProfileStatus;
+
 import java.time.LocalDateTime;
 
 public class Profile {

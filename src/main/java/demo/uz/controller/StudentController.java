@@ -1,8 +1,9 @@
-package demo.uz;
+package demo.uz.controller;
 
 import java.util.Scanner;
 
 public class StudentController {
+    private Scanner scanner;
     public void start() {
         boolean loop = true;
         while (loop){
@@ -44,7 +45,6 @@ public class StudentController {
     }
 
     public  int  getAction(){
-        Scanner  scanner = new Scanner(System.in);
         System.out.print("Enter Action");
         return scanner.nextInt();
 

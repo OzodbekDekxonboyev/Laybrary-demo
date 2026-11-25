@@ -1,4 +1,4 @@
-package demo.uz;
+package demo.uz.utill;
 
 import java.math.BigInteger;
 import java.security.MessageDigest;

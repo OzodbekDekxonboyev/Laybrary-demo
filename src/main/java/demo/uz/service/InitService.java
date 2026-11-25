@@ -1,4 +1,10 @@
-package demo.uz;
+package demo.uz.service;
+
+import demo.uz.utill.MD5Utill;
+import demo.uz.Profile;
+import demo.uz.enums.ProfileRole;
+import demo.uz.enums.ProfileStatus;
+import demo.uz.repository.ProfileRepository;
 
 import java.time.LocalDateTime;
 

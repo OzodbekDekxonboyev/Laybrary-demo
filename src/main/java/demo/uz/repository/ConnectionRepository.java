@@ -1,10 +1,10 @@
-package demo.uz;
+package demo.uz.repository;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class DataUtill {
+public class ConnectionRepository {
 
     public  static Connection getConnection(){
         try {

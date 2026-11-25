@@ -1,8 +1,11 @@
-package demo.uz;
+package demo.uz.controller;
 
 import java.util.Scanner;
 
 public class StuffController {
+
+    private  Scanner scanner;
+
     public void start() {
         boolean loop = true;
         while (loop){
@@ -24,7 +27,6 @@ public class StuffController {
         }
     }
 
-
     public  void showMain(){
         System.out.println("***  Main  ***");
         System.out.println("1. Book ");
@@ -33,7 +35,6 @@ public class StuffController {
     }
 
     public  int getAction(){
-        Scanner scanner = new Scanner(System.in);
         System.out.println("Enter action :");
         return scanner.nextInt();
     }

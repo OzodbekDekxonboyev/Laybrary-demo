@@ -1,8 +1,21 @@
-package demo.uz;
+package demo.uz.controller;
+
+import demo.uz.service.AuthService;
+import demo.uz.service.InitService;
+import demo.uz.Profile;
+import demo.uz.repository.TableRepository;
 
 import java.util.Scanner;
 
 public class MainController {
+
+    private  AuthService authService;
+    private Profile profile;
+    private  Scanner scannerNumber;
+    private Scanner scannerTxt;
+
+
+
     public void start() {
         TableRepository tableRepository = new TableRepository();
         InitService initService = new InitService();
@@ -36,25 +49,23 @@ public class MainController {
             }
         }
     }
+
     public void registration() {
-        AuthService authService = new AuthService();
-        Scanner  scanner = new Scanner(System.in);
         System.out.print("Enter Name :");
-        String name = scanner.next();
+        String name = scannerTxt.next();
 
         System.out.println("Enter Surname");
-        String surname = scanner.next();
+        String surname = scannerTxt.next();
 
         System.out.println("Enter Login :");
-        String login = scanner.next();
+        String login = scannerTxt.next();
 
         System.out.println("Enter Password :");
-        String password = scanner.next();
+        String password = scannerTxt.next();
 
         System.out.println("Enter Phone :");
-        String phone = scanner.next();
+        String phone = scannerTxt.next();
 
-        Profile profile = new Profile();
         profile.setName(name.trim());
         profile.setSurname(surname.trim());
         profile.setLogin(login.trim());
@@ -62,7 +73,6 @@ public class MainController {
         profile.setPhone(phone.trim());
         authService.registration(profile);
     }
-
 
     public  void showMain(){
         System.out.println("***Main***");
@@ -75,19 +85,20 @@ public class MainController {
     }
 
     public  int getAction(){
-        Scanner scanner = new Scanner(System.in);
         System.out.println("Enter action :");
-        return scanner.nextInt();
+        return scannerNumber.nextInt();
     }
 
     public  void login(){
-        Scanner scanner = new Scanner(System.in);
         System.out.print("Enter Login :");
-        String login = scanner.next();
+        String login = scannerTxt.next();
 
         System.out.println("Enter password :");
-        String password = scanner.next();
-        AuthService authService = new AuthService();
+        String password = scannerTxt.next();
+
+        profile.setLogin(login);
+        profile.setPassword(password);
+
         authService.login(login,password);
 
     }

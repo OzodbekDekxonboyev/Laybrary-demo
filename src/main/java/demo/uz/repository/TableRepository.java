@@ -1,11 +1,6 @@
-package demo.uz;
+package demo.uz.repository;
 
-import java.io.InputStream;
-import java.io.Reader;
-import java.math.BigDecimal;
-import java.net.URL;
 import java.sql.*;
-import java.util.Calendar;
 
 public class TableRepository {
     public void createdTable(){
@@ -21,7 +16,7 @@ public class TableRepository {
                 "created_data timestamp  default now())";
 
         try {
-            Connection connection = DataUtill.getConnection();
+            Connection connection = ConnectionRepository.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.executeUpdate();
 

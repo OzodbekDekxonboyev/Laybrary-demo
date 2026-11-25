@@ -1,11 +1,20 @@
-package demo.uz;
+package demo.uz.service;
+
+import demo.uz.utill.MD5Utill;
+import demo.uz.Profile;
+import demo.uz.controller.AdminController;
+import demo.uz.controller.StudentController;
+import demo.uz.controller.StuffController;
+import demo.uz.enums.ProfileRole;
+import demo.uz.enums.ProfileStatus;
+import demo.uz.repository.ProfileRepository;
 
 import java.time.LocalDateTime;
 
 public class AuthService {
+    private ProfileRepository profileRepository;
 
     public  void login(String login , String password){
-        ProfileRepository profileRepository = new ProfileRepository();
         Profile profile =  profileRepository.getByLogin(login);
 
         if(profile==null){
@@ -38,7 +47,6 @@ public class AuthService {
 
     public void registration(Profile profile) {
 
-        ProfileRepository profileRepository = new ProfileRepository();
         Profile  profile1 = profileRepository.getByLogin(profile.getLogin());
 
 

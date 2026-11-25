@@ -1,11 +1,15 @@
-package demo.uz;
+package demo.uz.repository;
+
+import demo.uz.Profile;
+import demo.uz.enums.ProfileRole;
+import demo.uz.enums.ProfileStatus;
 
 import java.sql.*;
 
 public class ProfileRepository {
+    Connection connection = ConnectionRepository.getConnection();
     public Profile getByLogin(String login ){
         String sql = "select * from profile where login=?";
-        Connection connection = DataUtill.getConnection();
         try {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1,login);
@@ -38,7 +42,6 @@ public class ProfileRepository {
     }
     public int created(Profile profile){
         String sql = " insert into profile(name,surname,login,password,phone ,status,role,created_data) values(?,?,?,?,?,?,?,?) ";
-        Connection connection = DataUtill.getConnection();
         try {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1,profile.getName());

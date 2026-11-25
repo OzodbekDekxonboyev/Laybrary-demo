@@ -1,8 +1,10 @@
-package demo.uz;
+package demo.uz.controller;
 
 import java.util.Scanner;
 
 public class AdminController {
+    private Scanner scannerNumber;
+
     public void start() {
         boolean loop = true;
         while (loop){
@@ -44,8 +46,7 @@ public class AdminController {
     }
 
     public  int getAction(){
-        Scanner scanner = new Scanner(System.in);
         System.out.println("Enter action :");
-        return scanner.nextInt();
+        return scannerNumber.nextInt();
     }
 }
