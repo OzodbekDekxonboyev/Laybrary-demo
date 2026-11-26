@@ -1,20 +1,23 @@
 package demo.uz.controller;
 
 
+import demo.uz.conteiner.ComponentConteiner;
+
 import static demo.uz.conteiner.ComponentConteiner.*;
 
 public class CategoryController {
     public void start() {
         boolean loop = true;
         while (loop){
+            System.out.println("Welcomto Category !");
             showMain();
             int action = getAction();
             switch (action){
                 case 1:
-
+                    categoryList();
                     break;
                 case 2:
-                    ///
+
                     break;
                 case 3:
                     addCategory();
@@ -43,8 +46,17 @@ public class CategoryController {
 
     public void addCategory(){
         System.out.print("Enter Title :");
-        String title = scannerTxt.next();
-        category.setTitle(title);
-        categoryService.create(category);
+        String title = ComponentConteiner.scannerTxt.next();
+        ComponentConteiner.category.setTitle(title);
+        ComponentConteiner.categoryService.create(category);
+    }
+
+    public void categoryList(){
+         ComponentConteiner.categoryService.List();
+    }
+    public  void deleteCategory(){
+        System.out.println("Enter  id ");
+        String  title = ComponentConteiner.scannerNumber.next();
+
     }
 }

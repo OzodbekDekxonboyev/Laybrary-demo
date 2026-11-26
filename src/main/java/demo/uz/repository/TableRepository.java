@@ -21,6 +21,7 @@ public class TableRepository {
                 ", title varchar(25)," +
                 "created_data timestamp default now()," +
                 "visible boolean default true)";
+        executeTable(category);
 
 
     }
