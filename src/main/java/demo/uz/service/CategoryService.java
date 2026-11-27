@@ -47,4 +47,13 @@ public class CategoryService {
             System.out.println(category.getId()+" "+ category.getTitle()+" "+category.getCreatedData());
         }
     }
+
+    public void delete(Integer id) {
+        int effectedRows =  ComponentConteiner.categoryRepository.deleteCategory(id);
+        if(effectedRows!=0){
+            System.out.println("MUofaqiyatli o'chirildi ");
+        }else {
+            System.out.println(" delet qilinmadi ");
+        }
+    }
 }

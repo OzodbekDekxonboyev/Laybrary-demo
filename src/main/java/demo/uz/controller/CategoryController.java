@@ -17,7 +17,7 @@ public class CategoryController {
                     categoryList();
                     break;
                 case 2:
-
+                    deleteCategory();
                     break;
                 case 3:
                     addCategory();
@@ -56,7 +56,8 @@ public class CategoryController {
     }
     public  void deleteCategory(){
         System.out.println("Enter  id ");
-        String  title = ComponentConteiner.scannerNumber.next();
+        Integer  id = ComponentConteiner.scannerNumber.nextInt();
+        categoryService.delete(id);
 
     }
 }

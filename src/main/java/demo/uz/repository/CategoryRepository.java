@@ -7,10 +7,12 @@ import java.sql.*;
 import java.util.LinkedList;
 import java.util.List;
 
-import static demo.uz.conteiner.ComponentConteiner.category;
+
 
 public class CategoryRepository {
-    public Category getByCategory(String title){
+
+
+     public Category getByCategory(String title){
         String sql = "select * from category where title = ?";
         Connection connection = ConnectionRepository.getConnection();
         try {
@@ -18,6 +20,7 @@ public class CategoryRepository {
             preparedStatement.setString(1,title);
             ResultSet resultSet = preparedStatement.executeQuery();
             if (resultSet.next()){
+                Category category = new Category();
                 category.setId(resultSet.getInt("id"));
                 category.setTitle(resultSet.getString("title"));
                 category.setCreatedData(resultSet.getTimestamp("created_data").toLocalDateTime());
@@ -35,7 +38,6 @@ public class CategoryRepository {
         }
         return null;
     }
-
     public int save(Category category){
         int effectedRows ;
         String sql = "insert into category ( title , created_data,visible ) values (?,?,?)";
@@ -61,6 +63,8 @@ public class CategoryRepository {
         return effectedRows;
     }
 
+
+
     public List<Category> getAll(){
         Connection connection = ConnectionRepository.getConnection();
         List<Category> categoryList = new LinkedList<>();
@@ -69,17 +73,18 @@ public class CategoryRepository {
             Statement statement = connection.createStatement();
             ResultSet resultSet = statement.executeQuery("select * from category where visible = true");
             while (resultSet.next()){
-                ComponentConteiner.category.setId(resultSet.getInt("id"));
-                ComponentConteiner.category.setTitle(resultSet.getString("title"));
-                ComponentConteiner.category.setCreatedData(resultSet.getTimestamp("created_data").toLocalDateTime());
-                ComponentConteiner.category.setVisible(resultSet.getBoolean("visible"));
-                categoryList.add(category);
 
+                Category category = new Category();
+               category.setId(resultSet.getInt("id"));
+                category.setTitle(resultSet.getString("title"));
+                category.setCreatedData(resultSet.getTimestamp("created_data").toLocalDateTime());
+                category.setVisible(resultSet.getBoolean("visible"));
+                categoryList.add(category);
             }
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
-        }finally {
+        } finally {
             try {
                 connection.close();
             } catch (SQLException e) {
@@ -88,5 +93,27 @@ public class CategoryRepository {
         }
         return categoryList;
 
-    }
+     }
+
+
+     public int deleteCategory(Integer id  ){
+         Connection connection = ConnectionRepository.getConnection();
+         try {
+             String sql = "update category set visible = false where id= ?";
+             PreparedStatement preparedStatement = connection.prepareStatement(sql);
+             preparedStatement.setInt(1,id);
+             int effectedRows = preparedStatement.executeUpdate();
+             return effectedRows;
+
+         } catch (SQLException e) {
+             throw new RuntimeException(e);
+         }finally {
+             try {
+                 connection.close();
+             } catch (SQLException e) {
+                 throw new RuntimeException(e);
+             }
+         }
+
+     }
 }
