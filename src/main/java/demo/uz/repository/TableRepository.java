@@ -22,6 +22,17 @@ public class TableRepository {
                 "created_data timestamp default now()," +
                 "visible boolean default true)";
         executeTable(category);
+        String book = "create table if not exists book (" +
+                "id serial primary key ," +
+                "title varchar(25) not null ," +
+                "author varchar(25) not null ," +
+                "category_id int not null ," +
+                "publish_data date ," +
+                "available_day int ," +
+                "created_data timestamp default now()," +
+                "visible boolean default true ," +
+                "constraint fk_category_id foreign key (category_id )references category(id))";
+        executeTable(book);
 
 
     }

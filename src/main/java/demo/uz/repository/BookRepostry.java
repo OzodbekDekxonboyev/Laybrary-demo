@@ -1,0 +1,75 @@
+package demo.uz.repository;
+
+import demo.uz.dto.Book;
+import demo.uz.dto.Category;
+
+import java.sql.*;
+import java.util.LinkedList;
+import java.util.List;
+
+public class BookRepostry {
+    public int save(Book book){
+        int effectedRows ;
+        String sql = "insert into book ( title ,  author, category_id , publish_data , available_day , created_data,visible ) values " +
+                "(?,?,?,?,?,?,?)";
+        Connection connection = ConnectionRepository.getConnection();
+        try {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1,book.getTitle());
+            preparedStatement.setString(2, book.getAuthor());
+            preparedStatement.setInt(3,book.getCategory());
+            preparedStatement.setDate(4, Date.valueOf(book.getPublishDate()));
+            preparedStatement.setInt(5,book.getAvailableDay());
+            preparedStatement.setTimestamp(6,Timestamp.valueOf(book.getCreatedDate()));
+            preparedStatement.setBoolean(7,book.getisVisible());
+            effectedRows = preparedStatement.executeUpdate();
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        finally {
+            try {
+                connection.close();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return effectedRows;
+    }
+    public List<Book> getAll(){
+        Connection connection = ConnectionRepository.getConnection();
+        List<Book> bookList = new LinkedList<>();
+
+        try {
+            PreparedStatement preparedStatement=connection.prepareStatement("select * from book where visible = true order by asc");
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()){
+
+                Book book = new Book();
+                book.setId(resultSet.getInt("id"));
+                book.setTitle(resultSet.getString("title"));
+                book.setAuthor(resultSet.getString("author"));
+                book.setPublish_date(resultSet.getDate("publish_data").toLocalDate());
+                book.setAvailableDay(resultSet.getInt("available_day"));
+                book.setCreatedDate(resultSet.getTimestamp("created_data").toLocalDateTime());
+                book.setVisible(resultSet.getBoolean("visible"));
+                book.setCategory(resultSet.getInt("category_id"));
+                Category category = new Category();
+
+                bookList.add(book);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                connection.close();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return bookList;
+
+    }}
+

@@ -1,18 +1,19 @@
 package demo.uz.controller;
 
-import static demo.uz.conteiner.ComponentConteiner.*;
+import static demo.uz.conteiner.ComponentContainer.*;
 
 public class StaffController {
 
 
     public void start() {
         boolean loop = true;
+        System.out.println("welcome staff controller");
         while (loop){
             showMain();
             int action = getAction();
             switch (action){
                 case 1:
-
+                    bookController.start();
                     break;
                 case 2:
                     ///

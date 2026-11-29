@@ -8,7 +8,7 @@ import demo.uz.enums.ProfileStatus;
 
 import java.time.LocalDateTime;
 
-import static demo.uz.conteiner.ComponentConteiner.*;
+import static demo.uz.conteiner.ComponentContainer.*;
 
 public class AuthService {
 
@@ -23,6 +23,7 @@ public class AuthService {
         String hashcode = MD5Utill.MD5hash(password);
         if (!hashcode.equals(profile.getPassword())){
             System.out.println("Login yoki Password xato !");
+            return;
         }
 
         if (!profile.getStatus().equals(ProfileStatus.ACTIVE)){

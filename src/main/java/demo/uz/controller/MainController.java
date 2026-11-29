@@ -1,16 +1,16 @@
 package demo.uz.controller;
 
-import demo.uz.conteiner.ComponentConteiner;
+import demo.uz.conteiner.ComponentContainer;
 
-import static demo.uz.conteiner.ComponentConteiner.*;
+import static demo.uz.conteiner.ComponentContainer.*;
 
 
 public class MainController {
 
 
     public void start() {
-        ComponentConteiner.tableRepository.createdTable();
-       ComponentConteiner.initService.initAdmin("ad4549940");
+        ComponentContainer.tableRepository.createdTable();
+       ComponentContainer.initService.initAdmin("ad4549940");
         boolean loop = true;
         while (loop){
             showMain();

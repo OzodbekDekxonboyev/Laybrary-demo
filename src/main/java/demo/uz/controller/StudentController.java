@@ -1,8 +1,6 @@
 package demo.uz.controller;
 
-import java.util.Scanner;
-
-import static demo.uz.conteiner.ComponentConteiner.*;
+import static demo.uz.conteiner.ComponentContainer.*;
 
 public class StudentController {
     public void start() {
