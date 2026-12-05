@@ -14,7 +14,7 @@ public class BookService {
         if (!isValide(book)) {
             return;
         }
-        Category category = ComponentContainer.categoryRepository.getByid(book.getCategory());
+        Category category = ComponentContainer.categoryRepository.getByid(book.getCategoryId());
         if (category == null){
             System.out.println(" Bunday kategorya mavjud emas !");
             return;
@@ -46,11 +46,20 @@ public class BookService {
         }
         return true;
     }
+
     public  void all(){
         List<Book> bookList = ComponentContainer.bookRepostry.getAll();
 
         bookList.forEach(book -> {
-            System.out.println(book.getId()+" "+book.getAuthor()+" "+book.getTitle()+" "+book.getCategory());
+            System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());
+        });
+    }
+
+    public  void search(String query ){
+        List<Book> bookList = ComponentContainer.bookRepostry.search(query);
+
+        bookList.forEach(book -> {
+            System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());
         });
     }
 }

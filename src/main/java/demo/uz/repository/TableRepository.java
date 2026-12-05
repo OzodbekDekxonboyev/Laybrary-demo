@@ -36,6 +36,7 @@ public class TableRepository {
 
 
     }
+
     public  void executeTable(String sql){
         Connection connection = ConnectionRepository.getConnection();
         try {

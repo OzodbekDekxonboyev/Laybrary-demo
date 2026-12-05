@@ -5,13 +5,22 @@ import java.time.LocalDateTime;
 
 public class Book {
     private  Integer id ;
+
     private String title ;
+
     private String author ;
-    private Integer category ;
-    private LocalDate publish_date ;
+
+    private Integer categoryId;
+
+    private LocalDate localDate;
+
     private Integer availableDay;
+
     private boolean visible ;
+
     private LocalDateTime createdDate ;
+
+    private Category category;
 
 
     public Integer getId() {
@@ -38,20 +47,20 @@ public class Book {
         this.author = author;
     }
 
-    public Integer getCategory() {
-        return category;
+    public Integer getCategoryId() {
+        return categoryId;
     }
 
-    public void setCategory(Integer category) {
-        this.category = category;
+    public void setCategoryId(Integer categoryId) {
+        this.categoryId = categoryId;
     }
 
     public LocalDate getPublishDate() {
-        return publish_date;
+        return localDate;
     }
 
-    public void setPublish_date(LocalDate publish_date) {
-        this.publish_date = publish_date;
+    public void setLocalDate(LocalDate localDate) {
+        this.localDate = localDate;
     }
 
     public Integer getAvailableDay() {
@@ -76,5 +85,13 @@ public class Book {
 
     public void setCreatedDate(LocalDateTime createdDate) {
         this.createdDate = createdDate;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }

@@ -9,7 +9,7 @@ import java.time.LocalDate;
 import static demo.uz.conteiner.ComponentContainer.*;
 
 public class BookController {
-        public void start() {
+    public void start() {
             boolean loop = true;
             System.out.println("Welcome book  controller");
             while (loop) {
@@ -46,45 +46,60 @@ public class BookController {
     }
 
     private void addBook() {
+        scannerTxt.nextLine(); // Clear the newline left by the menu's nextInt().
+
         System.out.print("Enter title : ");
-        String  title = scannerTxt.next();
+        String title = scannerTxt.nextLine();
 
         System.out.print("Enter author : ");
-        String  author  = scannerTxt.next();
+        String author = scannerTxt.nextLine();
 
         System.out.print("Enter category : ");
-        Integer  category  = scannerNumber.nextInt();
+        Integer  categoryId  = scannerNumber.nextInt();
 
         System.out.print("Enter availbleDays :");
         Integer availableDay = scannerNumber.nextInt();
+        scannerNumber.nextLine(); // Consume the newline after the number.
 
         System.out.print("Enter publishDate(yyyy-MM-dd) : ");
-        String  publish_data = scannerTxt.next();
+        String publish_data = scannerTxt.nextLine();
 
         Book book = new Book();
         book.setTitle(title);
         book.setAuthor(author);
-        book.setCategory(category);
+        book.setCategoryId(categoryId);
         book.setAvailableDay(availableDay);
-        book.setPublish_date(LocalDate.parse(publish_data));
-        bookService.add(book);
+        book.setLocalDate(LocalDate.parse(publish_data));
+        ComponentContainer.bookService.add(book);
     }
 
+    public  void showMain() {
+        System.out.println("***  Book   ***");
+        System.out.println("1. Book List  ");
+        System.out.println("2. Search ");
+        System.out.println("3. Add book  ");
+        System.out.println("4. Remove book  ");
+        System.out.println("5. Books on hand  ");
+        System.out.println("6. Book history ");
+        System.out.println("7. Best books ");
+        System.out.println("0. Exit ");
+    }
 
-    public  void showMain(){
-            System.out.println("***  Book   ***");
-            System.out.println("1. Book List  ");
-            System.out.println("2. Search ");
-            System.out.println("3. Add book  ");
-            System.out.println("4. Remove book  ");
-            System.out.println("5. Books on hand  ");
-            System.out.println("6. Book history ");
-            System.out.println("7. Best books ");
-            System.out.println("0. Exit ");
-        }
-
-        public  int getAction(){
+    public  int getAction(){
             System.out.println("Enter action :");
             return scannerNumber.nextInt();
         }
+
+
+    public void search(){
+        System.out.println("Enter query :");
+        String query = scannerTxt.nextLine();
+
+        ComponentContainer.bookService.search(query);
+
+    }
+
+
+
+
 }
