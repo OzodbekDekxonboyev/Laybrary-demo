@@ -1,16 +1,41 @@
 package demo.uz.controller;
 
+
 import demo.uz.conteiner.ComponentContainer;
+import demo.uz.dto.Profile;
+import demo.uz.repository.TableRepository;
+import demo.uz.service.AuthService;
+import demo.uz.service.InitService;
 
 import static demo.uz.conteiner.ComponentContainer.*;
 
 
-public class MainController {
+public class  MainController {
 
+    private  AuthService authService ;
+    private InitService initService ;
+    private TableRepository tableRepository ;
+    private Profile profile ;
+
+    public void setInitService(InitService initService) {
+        this.initService = initService;
+    }
+
+    public void setAuthService(AuthService authService) {
+        this.authService = authService;
+    }
+
+    public void setTableRepository(TableRepository tableRepository) {
+        this.tableRepository = tableRepository;
+    }
+
+    public void setProfile(Profile profile) {
+        this.profile = profile;
+    }
 
     public void start() {
-        ComponentContainer.tableRepository.createdTable();
-       ComponentContainer.initService.initAdmin("ad4549940");
+        tableRepository.createdTable();
+        initService.initAdmin("ad4549940");
         boolean loop = true;
         while (loop){
             showMain();

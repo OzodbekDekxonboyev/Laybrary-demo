@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="mainController" class="demo.uz.controller.MainController">
+        <property name="authService" ref="authService"/>
+        <property name="initService" ref="initService"/>
+        <property name="tableRepository" ref="tableRepository"/>
+        <property name="profile" ref="profile"/>
+    </bean>
+
+    <bean id="authService" class="demo.uz.service.AuthService"/>
+    <bean id="initService" class="demo.uz.service.InitService"/>
+    <bean id="tableRepository" class="demo.uz.repository.TableRepository"/>
+    <bean id="profile" class="demo.uz.dto.Profile"/>
+</beans>

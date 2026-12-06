@@ -30,6 +30,7 @@ public class ComponentContainer {
     public static CategoryController categoryController = new CategoryController();
 
     public static AdminController adminController = new AdminController();
+
     public static BookController bookController = new BookController();
 
     public static StaffController staffController = new StaffController();
