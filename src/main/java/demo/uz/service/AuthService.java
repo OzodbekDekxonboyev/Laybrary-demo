@@ -1,5 +1,7 @@
 package demo.uz.service;
 
+import demo.uz.controller.AdminController;
+import demo.uz.controller.StaffController;
 import demo.uz.utill.MD5Utill;
 import demo.uz.dto.Profile;
 import demo.uz.controller.StudentController;
@@ -11,6 +13,24 @@ import java.time.LocalDateTime;
 import static demo.uz.conteiner.ComponentContainer.*;
 
 public class AuthService {
+
+    private StudentController studentController;
+
+    private AdminController adminController ;
+
+    private StaffController staffController ;
+
+    public void setStaffController(StaffController staffController) {
+        this.staffController = staffController;
+    }
+
+    public void setAdminController(AdminController adminController) {
+        this.adminController = adminController;
+    }
+
+    public void setStudentController(StudentController studentController) {
+        this.studentController = studentController;
+    }
 
     public  void login(String login , String password){
         Profile profile =  profileRepository.getByLogin(login);
@@ -32,7 +52,6 @@ public class AuthService {
         }
 
         if (profile.getRole().equals(ProfileRole.STUDENT)){
-            StudentController studentController = new StudentController();
             studentController.start();
         } else if (profile.getRole().equals(ProfileRole.ADMIN)) {
             adminController.start();
@@ -54,7 +73,6 @@ public class AuthService {
             System.out.println("Bunday login bor Iltimos boshqa kiriting ");
             return;
         }
-
         profile.setCreatedData(LocalDateTime.now());
         profile.setStatus(ProfileStatus.ACTIVE);
         profile.setRole(ProfileRole.STUDENT);

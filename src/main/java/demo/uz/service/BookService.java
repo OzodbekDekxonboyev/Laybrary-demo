@@ -3,6 +3,8 @@ package demo.uz.service;
 import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Book;
 import demo.uz.dto.Category;
+import demo.uz.repository.BookRepostry;
+import demo.uz.repository.CategoryRepository;
 
 import java.time.LocalDateTime;
 import java.util.LinkedList;
@@ -10,11 +12,24 @@ import java.util.List;
 
 
 public class BookService {
+
+    private CategoryRepository categoryRepository;
+
+    private BookRepostry bookRepostry;
+
+    public void setCategoryRepository(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
+
+    public void setBookRepostry(BookRepostry bookRepostry) {
+        this.bookRepostry = bookRepostry;
+    }
+
     public void add(Book book) {
         if (!isValide(book)) {
             return;
         }
-        Category category = ComponentContainer.categoryRepository.getByid(book.getCategoryId());
+        Category category = categoryRepository.getByid(book.getCategoryId());
         if (category == null){
             System.out.println(" Bunday kategorya mavjud emas !");
             return;
@@ -22,7 +37,7 @@ public class BookService {
         book.setCreatedDate(LocalDateTime.now());
         book.setVisible(true);
 
-        int effectedRows = ComponentContainer.bookRepostry.save(book);
+        int effectedRows = bookRepostry.save(book);
         if(effectedRows == 1){
             System.out.println(" Add muofaqiyatli bajarildi ");
         }else {
@@ -48,7 +63,7 @@ public class BookService {
     }
 
     public  void all(){
-        List<Book> bookList = ComponentContainer.bookRepostry.getAll();
+        List<Book> bookList = bookRepostry.getAll();
 
         bookList.forEach(book -> {
             System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());
@@ -56,7 +71,7 @@ public class BookService {
     }
 
     public  void search(String query ){
-        List<Book> bookList = ComponentContainer.bookRepostry.search(query);
+        List<Book> bookList = bookRepostry.search(query);
 
         bookList.forEach(book -> {
             System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());

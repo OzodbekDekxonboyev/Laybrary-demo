@@ -9,7 +9,11 @@ import demo.uz.repository.ProfileRepository;
 import java.time.LocalDateTime;
 
 public class InitService {
-    private final ProfileRepository profileRepository = new ProfileRepository();
+    private  ProfileRepository profileRepository ;
+    public void setProfileRepository(ProfileRepository profileRepository) {
+        this.profileRepository = profileRepository;
+    }
+
     public void initAdmin(String login){
         Profile profile = profileRepository.getByLogin(login);
         if (profile==null){

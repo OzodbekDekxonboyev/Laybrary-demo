@@ -1,8 +1,20 @@
 package demo.uz.controller;
 
-import static demo.uz.conteiner.ComponentContainer.*;
+
+import static demo.uz.conteiner.ComponentContainer.scannerNumber;
 
 public class AdminController {
+    private BookController bookController ;
+
+    private CategoryController categoryController;
+
+    public void setBookController(BookController bookController) {
+        this.bookController = bookController;
+    }
+
+    public void setCategoryController(CategoryController categoryController) {
+        this.categoryController = categoryController;
+    }
 
     public void start() {
         boolean loop = true;
@@ -12,6 +24,7 @@ public class AdminController {
             int action = getAction();
             switch (action){
                 case 1:
+
                     bookController.start();
                     break;
                 case 2:

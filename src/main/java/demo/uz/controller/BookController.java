@@ -3,12 +3,23 @@ package demo.uz.controller;
 
 import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Book;
+import demo.uz.service.BookService;
 
 import java.time.LocalDate;
 
 import static demo.uz.conteiner.ComponentContainer.*;
 
 public class BookController {
+
+
+    private BookService bookService;
+
+
+
+    public void setBookService(BookService bookService) {
+        this.bookService = bookService;
+    }
+
     public void start() {
             boolean loop = true;
             System.out.println("Welcome book  controller");
@@ -70,7 +81,7 @@ public class BookController {
         book.setCategoryId(categoryId);
         book.setAvailableDay(availableDay);
         book.setLocalDate(LocalDate.parse(publish_data));
-        ComponentContainer.bookService.add(book);
+        bookService.add(book);
     }
 
     public  void showMain() {
@@ -95,7 +106,7 @@ public class BookController {
         System.out.println("Enter query :");
         String query = scannerTxt.nextLine();
 
-        ComponentContainer.bookService.search(query);
+        bookService.search(query);
 
     }
 

@@ -32,6 +32,7 @@ public class ProfileRepository {
         }
         return null;
     }
+
     public int created(Profile profile){
         String sql = " insert into profile(name,surname,login,password,phone ,status,role,created_data) values(?,?,?,?,?,?,?,?) ";
         try (Connection connection = ConnectionRepository.getConnection();

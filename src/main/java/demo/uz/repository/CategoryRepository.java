@@ -11,7 +11,7 @@ import java.util.List;
 
 public class CategoryRepository {
 
-     public Category getByCategory(String title){
+    public Category getByCategory(String title){
         String sql = "select * from category where title = ?";
         Connection connection = ConnectionRepository.getConnection();
         try {
@@ -19,7 +19,7 @@ public class CategoryRepository {
             preparedStatement.setString(1,title);
             ResultSet resultSet = preparedStatement.executeQuery();
             if (resultSet.next()){
-                Category category = new Category();
+                Category category=new Category();
                 category.setId(resultSet.getInt("id"));
                 category.setTitle(resultSet.getString("title"));
                 category.setCreatedData(resultSet.getTimestamp("created_data").toLocalDateTime());

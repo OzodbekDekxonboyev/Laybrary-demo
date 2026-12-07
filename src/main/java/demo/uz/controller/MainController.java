@@ -7,15 +7,20 @@ import demo.uz.repository.TableRepository;
 import demo.uz.service.AuthService;
 import demo.uz.service.InitService;
 
+import java.util.Scanner;
+
 import static demo.uz.conteiner.ComponentContainer.*;
 
 
 public class  MainController {
 
     private  AuthService authService ;
+
     private InitService initService ;
+
     private TableRepository tableRepository ;
-    private Profile profile ;
+
+    private Scanner scannerNumber = new Scanner(System.in);
 
     public void setInitService(InitService initService) {
         this.initService = initService;
@@ -27,10 +32,6 @@ public class  MainController {
 
     public void setTableRepository(TableRepository tableRepository) {
         this.tableRepository = tableRepository;
-    }
-
-    public void setProfile(Profile profile) {
-        this.profile = profile;
     }
 
     public void start() {
@@ -110,6 +111,7 @@ public class  MainController {
         System.out.println("Enter Phone :");
         String phone = scannerTxt.next();
 
+        Profile profile = new Profile();
         profile.setName(name.trim());
         profile.setSurname(surname.trim());
         profile.setLogin(login.trim());

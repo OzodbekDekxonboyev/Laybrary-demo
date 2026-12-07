@@ -4,6 +4,11 @@ import static demo.uz.conteiner.ComponentContainer.*;
 
 public class StaffController {
 
+    private BookController bookController;
+
+    public void setBookController(BookController bookController) {
+        this.bookController = bookController;
+    }
 
     public void start() {
         boolean loop = true;

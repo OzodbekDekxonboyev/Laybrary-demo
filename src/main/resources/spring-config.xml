@@ -10,8 +10,64 @@
         <property name="profile" ref="profile"/>
     </bean>
 
-    <bean id="authService" class="demo.uz.service.AuthService"/>
-    <bean id="initService" class="demo.uz.service.InitService"/>
+    <bean id="authService" class="demo.uz.service.AuthService">
+        <property name="studentController" ref="studentController"/>
+        <property name="adminController" ref="adminController"/>
+        <property name="staffController" ref="staffController"/>
+    </bean>
+
+    <bean id="categoryController" class="demo.uz.controller.CategoryController">
+        <property name="category" ref="category"/>
+        <property name="categoryService" ref="categoryService"/>
+        <property name="categoryController" ref="categoryController"/>
+        <property name="categoryRepository" ref="categoryRepository"/>
+    </bean>
+
+    <bean id="bookController" class="demo.uz.controller.BookController">
+        <property name="book" ref="book"/>
+        <property name="bookService" ref="bookService"/>
+    </bean>
+
+    <bean id="adminController" class="demo.uz.controller.AdminController">
+        <property name="bookController" ref="bookController"/>
+        <property name="categoryController" ref="categoryController"/>
+    </bean>
+
+    <bean id="bookService" class="demo.uz.service.BookService">
+        <property name="categoryRepository" ref="categoryRepository"/>
+        <property name="bookRepostry" ref="bookRepostry"/>
+    </bean>
+
+    <bean id="categoryService" class="demo.uz.service.CategoryService">
+        <property name="categoryRepository" ref="categoryRepository"/>
+    </bean>
+
+    <bean id="initService" class="demo.uz.service.InitService">
+        <property name="profileRepository" ref="profileRepository"/>
+        <property name="student" ref="student"/>
+        <property name="admin" ref="admin"/>
+    </bean>
+
+    <bean id="categoryRepository" class="demo.uz.repository.CategoryRepository">
+        <property name="category" ref="category"/>
+    </bean>
+
+    <bean id="bookRepository" class="demo.uz.repository.BookRepostry">
+        <property name="book" ref="book"/>
+        <property name="category" ref="category"/>
+    </bean>
+
+    <bean id="categoryRepository" class="demo.uz.repository.CategoryRepository">
+        <property name="category" ref="category"/>
+    </bean>
+    <bean id="staffController" class="demo.uz.controller.StaffController">
+        <property name="bookController" ref="bookController"/>
+    </bean>
+    <bean id="studentController" class="demo.uz.controller.StudentController"/>
     <bean id="tableRepository" class="demo.uz.repository.TableRepository"/>
+
     <bean id="profile" class="demo.uz.dto.Profile"/>
+    <bean id="profileRepository" class="demo.uz.repository.ProfileRepository">
+        <property name="profile" ref="profile"/>
+    </bean>
 </beans>

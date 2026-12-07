@@ -2,10 +2,32 @@ package demo.uz.controller;
 
 
 import demo.uz.conteiner.ComponentContainer;
+import demo.uz.dto.Category;
+import demo.uz.repository.CategoryRepository;
+import demo.uz.service.CategoryService;
 
 import static demo.uz.conteiner.ComponentContainer.*;
 
 public class CategoryController {
+
+    private CategoryService categoryService ;
+
+    private CategoryController categoryController ;
+
+    private CategoryRepository categoryRepository ;
+
+    public void setCategoryService(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
+
+    public void setCategoryController(CategoryController categoryController) {
+        this.categoryController = categoryController;
+    }
+
+    public void setCategoryRepository(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
+
     public void start() {
         boolean loop = true;
         while (loop){

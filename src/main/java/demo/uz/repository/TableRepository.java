@@ -3,6 +3,7 @@ package demo.uz.repository;
 import java.sql.*;
 
 public class TableRepository {
+
     public void createdTable(){
         String profile  = "create table if not exists profile(" +
                 " id serial primary key, " +

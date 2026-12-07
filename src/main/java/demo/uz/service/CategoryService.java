@@ -1,15 +1,23 @@
 package demo.uz.service;
 
-import demo.uz.conteiner.ComponentContainer;
+
 import demo.uz.dto.Category;
+import demo.uz.repository.CategoryRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 
-import static demo.uz.conteiner.ComponentContainer.*;
+
 
 public class CategoryService {
+
+    private CategoryRepository categoryRepository;
+
+    public void setCategoryRepository(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
+
     public void create(Category category){
 
         if (!chasking(category)){
@@ -40,14 +48,14 @@ public class CategoryService {
     }
 
     public void List() {
-        List<Category> categoryList = ComponentContainer.categoryRepository.getAll();
+        List<Category> categoryList = categoryRepository.getAll();
         for(Category category : categoryList){
             System.out.println(category.getId()+" "+ category.getTitle()+" "+category.getCreatedData());
         }
     }
 
     public void delete(Integer id) {
-        int effectedRows =  ComponentContainer.categoryRepository.deleteCategory(id);
+        int effectedRows =  categoryRepository.deleteCategory(id);
         if(effectedRows!=0){
             System.out.println("MUofaqiyatli o'chirildi ");
         }else {

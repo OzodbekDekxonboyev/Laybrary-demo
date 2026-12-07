@@ -10,6 +10,9 @@ import java.util.List;
 import java.util.Locale;
 
 public class BookRepostry {
+
+
+
     public int save(Book book){
         int effectedRows ;
         String sql = "insert into book ( title ,  author, category_id , publish_data , available_day , created_data,visible ) values " +
@@ -51,7 +54,6 @@ public class BookRepostry {
                     " where b.visible = true order by b. id asc ");
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()){
-
                 Book book = new Book();
                 book.setId(resultSet.getInt("id"));
                 book.setTitle(resultSet.getString("title"));
@@ -94,10 +96,9 @@ public class BookRepostry {
                     " b.visible = true order by b. id asc ");
             String title = "%"+query.toLowerCase()+"%";
             preparedStatement.setString(1,title);
-            preparedStatement.setString(1,title);
+            preparedStatement.setString(2,title);
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()){
-
                 Book book = new Book();
                 book.setId(resultSet.getInt("id"));
                 book.setTitle(resultSet.getString("title"));
