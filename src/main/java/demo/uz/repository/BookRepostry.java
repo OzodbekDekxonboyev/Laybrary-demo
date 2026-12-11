@@ -1,13 +1,11 @@
 package demo.uz.repository;
 
-import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Book;
 import demo.uz.dto.Category;
 
 import java.sql.*;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 
 public class BookRepostry {
 

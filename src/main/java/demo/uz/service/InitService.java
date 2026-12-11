@@ -1,15 +1,17 @@
 package demo.uz.service;
 
-import demo.uz.utill.MD5Utill;
 import demo.uz.dto.Profile;
 import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
 import demo.uz.repository.ProfileRepository;
+import demo.uz.utill.MD5Utill;
 
 import java.time.LocalDateTime;
 
 public class InitService {
+
     private  ProfileRepository profileRepository ;
+
     public void setProfileRepository(ProfileRepository profileRepository) {
         this.profileRepository = profileRepository;
     }

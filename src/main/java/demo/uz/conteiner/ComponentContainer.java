@@ -1,55 +1,47 @@
 package demo.uz.conteiner;
 
-import demo.uz.controller.BookController;
+
 import demo.uz.dto.Category;
 import demo.uz.dto.Profile;
-import demo.uz.controller.AdminController;
-import demo.uz.controller.CategoryController;
-import demo.uz.controller.StaffController;
-import demo.uz.repository.BookRepostry;
-import demo.uz.repository.CategoryRepository;
-import demo.uz.repository.ProfileRepository;
-import demo.uz.repository.TableRepository;
-import demo.uz.service.AuthService;
-import demo.uz.service.BookService;
-import demo.uz.service.CategoryService;
-import demo.uz.service.InitService;
-
 import java.util.Scanner;
 
 public class ComponentContainer {
 
-    public static ProfileRepository profileRepository = new ProfileRepository();
+    private   Profile profile ;
 
-    public static CategoryRepository categoryRepository = new CategoryRepository();
+    private   Category category;
 
-    public static BookRepostry bookRepostry = new BookRepostry();
+    private   Scanner scannerNumber ;
 
-    public static TableRepository tableRepository = new TableRepository();
+    private   Scanner scannerTxt;
 
-    public static CategoryController categoryController = new CategoryController();
+    public ComponentContainer() {
 
-    public static AdminController adminController = new AdminController();
+        this.scannerNumber = new Scanner(System.in);;
+        this.scannerTxt = new Scanner(System.in);;
+    }
 
-    public static BookController bookController = new BookController();
+    public Scanner getScannerNumber() {
+        return scannerNumber;
+    }
 
-    public static StaffController staffController = new StaffController();
+    public Scanner getScannerTxt() {
+        return scannerTxt;
+    }
 
-    public static AuthService authService = new AuthService();
+    public Profile getProfile() {
+        return profile;
+    }
 
-    public static InitService initService = new InitService();
+    public void setProfile(Profile profile) {
+        this.profile = profile;
+    }
 
-    public static CategoryService categoryService = new CategoryService();
+    public Category getCategory() {
+        return category;
+    }
 
-    public static BookService bookService = new BookService();
-
-    public static Profile profile = new Profile();
-
-    public static Category category= new Category();
-
-
-    public static Scanner scannerNumber = new Scanner(System.in);
-
-    public static Scanner scannerTxt = scannerNumber;
-
+    public void setCategory(Category category) {
+        this.category = category;
+    }
 }

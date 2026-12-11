@@ -7,12 +7,12 @@ import demo.uz.repository.TableRepository;
 import demo.uz.service.AuthService;
 import demo.uz.service.InitService;
 
-import java.util.Scanner;
-
-import static demo.uz.conteiner.ComponentContainer.*;
-
 
 public class  MainController {
+
+    private Profile profile;
+
+    private ComponentContainer componentContainer;
 
     private  AuthService authService ;
 
@@ -20,7 +20,13 @@ public class  MainController {
 
     private TableRepository tableRepository ;
 
-    private Scanner scannerNumber = new Scanner(System.in);
+    public void setProfile(Profile profile) {
+        this.profile = profile;
+    }
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
 
     public void setInitService(InitService initService) {
         this.initService = initService;
@@ -43,7 +49,7 @@ public class  MainController {
             int action = getAction();
             switch (action){
                 case 1:
-
+                    bookList();
                     break;
                 case 2:
                     ///
@@ -66,6 +72,10 @@ public class  MainController {
         }
     }
 
+    private void bookList() {
+        
+    }
+
     public  void showMain(){
         System.out.println("***Main***");
         System.out.println("1.BookList");
@@ -78,15 +88,15 @@ public class  MainController {
 
     public  int getAction(){
         System.out.println("Enter action :");
-        return scannerNumber.nextInt();
+        return componentContainer.getScannerNumber().nextInt();
     }
 
     public  void login(){
         System.out.print("Enter Login :");
-        String login = scannerTxt.next();
+        String login = componentContainer.getScannerTxt().next();
 
         System.out.println("Enter password :");
-        String password = scannerTxt.next();
+        String password = componentContainer.getScannerTxt().next();
 
         profile.setLogin(login);
         profile.setPassword(password);
@@ -97,19 +107,19 @@ public class  MainController {
 
     public void registration() {
         System.out.print("Enter Name :");
-        String name = scannerTxt.next();
+        String name = componentContainer.getScannerTxt().next();
 
         System.out.println("Enter Surname");
-        String surname = scannerTxt.next();
+        String surname = componentContainer.getScannerTxt().next();
 
         System.out.println("Enter Login :");
-        String login = scannerTxt.next();
+        String login = componentContainer.getScannerTxt().next();
 
         System.out.println("Enter Password :");
-        String password = scannerTxt.next();
+        String password = componentContainer.getScannerTxt().next();
 
         System.out.println("Enter Phone :");
-        String phone = scannerTxt.next();
+        String phone = componentContainer.getScannerTxt().next();
 
         Profile profile = new Profile();
         profile.setName(name.trim());

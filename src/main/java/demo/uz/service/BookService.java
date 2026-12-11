@@ -1,13 +1,11 @@
 package demo.uz.service;
 
-import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Book;
 import demo.uz.dto.Category;
 import demo.uz.repository.BookRepostry;
 import demo.uz.repository.CategoryRepository;
 
 import java.time.LocalDateTime;
-import java.util.LinkedList;
 import java.util.List;
 
 
@@ -15,14 +13,14 @@ public class BookService {
 
     private CategoryRepository categoryRepository;
 
-    private BookRepostry bookRepostry;
+    private BookRepostry bookRepository;
 
     public void setCategoryRepository(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
     }
 
-    public void setBookRepostry(BookRepostry bookRepostry) {
-        this.bookRepostry = bookRepostry;
+    public void setBookRepository(BookRepostry bookRepository) {
+        this.bookRepository = bookRepository;
     }
 
     public void add(Book book) {
@@ -37,7 +35,7 @@ public class BookService {
         book.setCreatedDate(LocalDateTime.now());
         book.setVisible(true);
 
-        int effectedRows = bookRepostry.save(book);
+        int effectedRows = bookRepository.save(book);
         if(effectedRows == 1){
             System.out.println(" Add muofaqiyatli bajarildi ");
         }else {
@@ -63,7 +61,7 @@ public class BookService {
     }
 
     public  void all(){
-        List<Book> bookList = bookRepostry.getAll();
+        List<Book> bookList = bookRepository.getAll();
 
         bookList.forEach(book -> {
             System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());
@@ -71,7 +69,7 @@ public class BookService {
     }
 
     public  void search(String query ){
-        List<Book> bookList = bookRepostry.search(query);
+        List<Book> bookList = bookRepository.search(query);
 
         bookList.forEach(book -> {
             System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());

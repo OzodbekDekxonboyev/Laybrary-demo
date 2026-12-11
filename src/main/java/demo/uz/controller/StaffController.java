@@ -1,10 +1,17 @@
 package demo.uz.controller;
 
+import demo.uz.conteiner.ComponentContainer;
+
 import static demo.uz.conteiner.ComponentContainer.*;
 
 public class StaffController {
+    private ComponentContainer componentContainer;
 
     private BookController bookController;
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
 
     public void setBookController(BookController bookController) {
         this.bookController = bookController;
@@ -41,6 +48,6 @@ public class StaffController {
 
     public  int getAction(){
         System.out.println("Enter action :");
-        return scannerTxt.nextInt();
+        return componentContainer.getScannerNumber().nextInt();
     }
 }

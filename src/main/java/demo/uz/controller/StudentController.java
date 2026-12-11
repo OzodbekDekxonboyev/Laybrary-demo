@@ -1,8 +1,17 @@
 package demo.uz.controller;
 
+import demo.uz.conteiner.ComponentContainer;
+
 import static demo.uz.conteiner.ComponentContainer.*;
 
 public class StudentController {
+
+    private ComponentContainer componentContainer;
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
+
     public void start() {
         boolean loop = true;
         while (loop){
@@ -46,7 +55,7 @@ public class StudentController {
 
     public  int  getAction(){
         System.out.print("Enter Action");
-        return scannerTxt.nextInt();
+        return componentContainer.getScannerNumber().nextInt();
 
     }
 }

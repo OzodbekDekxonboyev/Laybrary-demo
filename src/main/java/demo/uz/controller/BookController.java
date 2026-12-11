@@ -7,14 +7,23 @@ import demo.uz.service.BookService;
 
 import java.time.LocalDate;
 
-import static demo.uz.conteiner.ComponentContainer.*;
+
+
 
 public class BookController {
 
+    private ComponentContainer componentContainer;
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
+
+    public void bookList() {
+        System.out.println("---- Kitoblar ro'yxati ----");
+        bookService.all();
+    }
 
     private BookService bookService;
-
-
 
     public void setBookService(BookService bookService) {
         this.bookService = bookService;
@@ -51,29 +60,22 @@ public class BookController {
             }
         }
 
-    private void bookList() {
-        System.out.println("---- Kitoblar ro'yxati ----");
-        bookService.all();
-    }
-
     private void addBook() {
-        scannerTxt.nextLine(); // Clear the newline left by the menu's nextInt().
 
         System.out.print("Enter title : ");
-        String title = scannerTxt.nextLine();
+        String title = componentContainer.getScannerTxt().nextLine();
 
         System.out.print("Enter author : ");
-        String author = scannerTxt.nextLine();
+        String author = componentContainer.getScannerTxt().nextLine();
 
         System.out.print("Enter category : ");
-        Integer  categoryId  = scannerNumber.nextInt();
+        Integer  categoryId  = componentContainer.getScannerNumber().nextInt();
 
         System.out.print("Enter availbleDays :");
-        Integer availableDay = scannerNumber.nextInt();
-        scannerNumber.nextLine(); // Consume the newline after the number.
+        Integer availableDay = componentContainer.getScannerNumber().nextInt();
 
         System.out.print("Enter publishDate(yyyy-MM-dd) : ");
-        String publish_data = scannerTxt.nextLine();
+        String publish_data = componentContainer.getScannerTxt().nextLine();
 
         Book book = new Book();
         book.setTitle(title);
@@ -98,13 +100,13 @@ public class BookController {
 
     public  int getAction(){
             System.out.println("Enter action :");
-            return scannerNumber.nextInt();
+            return componentContainer.getScannerNumber().nextInt();
         }
 
 
     public void search(){
         System.out.println("Enter query :");
-        String query = scannerTxt.nextLine();
+        String query = componentContainer.getScannerTxt().nextLine();
 
         bookService.search(query);
 

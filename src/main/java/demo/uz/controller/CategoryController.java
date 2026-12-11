@@ -3,30 +3,30 @@ package demo.uz.controller;
 
 import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Category;
-import demo.uz.repository.CategoryRepository;
 import demo.uz.service.CategoryService;
 
 import static demo.uz.conteiner.ComponentContainer.*;
 
 public class CategoryController {
 
+    private ComponentContainer componentContainer;
+
     private CategoryService categoryService ;
 
-    private CategoryController categoryController ;
+    private Category category;
 
-    private CategoryRepository categoryRepository ;
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
 
     public void setCategoryService(CategoryService categoryService) {
         this.categoryService = categoryService;
     }
 
-    public void setCategoryController(CategoryController categoryController) {
-        this.categoryController = categoryController;
-    }
-
-    public void setCategoryRepository(CategoryRepository categoryRepository) {
-        this.categoryRepository = categoryRepository;
-    }
 
     public void start() {
         boolean loop = true;
@@ -63,23 +63,23 @@ public class CategoryController {
 
     public  int getAction(){
         System.out.println("Enter action :");
-        return scannerNumber.nextInt();
+        return componentContainer.getScannerNumber().nextInt();
     }
 
     public void addCategory(){
         System.out.print("Enter Title :");
-        String title = ComponentContainer.scannerTxt.next();
-        ComponentContainer.category.setTitle(title);
-        ComponentContainer.categoryService.create(category);
+        String title = componentContainer.getScannerTxt().next();
+         category.setTitle(title);
+        categoryService.create(category);
     }
 
     public void categoryList(){
-         ComponentContainer.categoryService.List();
+         categoryService.List();
     }
 
     public  void deleteCategory(){
         System.out.println("Enter  id ");
-        Integer  id = ComponentContainer.scannerNumber.nextInt();
+        Integer  id = componentContainer.getScannerNumber().nextInt();
         categoryService.delete(id);
 
     }

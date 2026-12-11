@@ -1,12 +1,22 @@
 package demo.uz.controller;
 
 
-import static demo.uz.conteiner.ComponentContainer.scannerNumber;
+import demo.uz.conteiner.ComponentContainer;
+
+import java.util.Scanner;
+
 
 public class AdminController {
+
+    private ComponentContainer componentContainer;
+
     private BookController bookController ;
 
     private CategoryController categoryController;
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
 
     public void setBookController(BookController bookController) {
         this.bookController = bookController;
@@ -60,6 +70,6 @@ public class AdminController {
 
     public  int getAction(){
         System.out.println("Enter action :");
-        return scannerNumber.nextInt();
+        return componentContainer.getScannerNumber().nextInt();
     }
 }

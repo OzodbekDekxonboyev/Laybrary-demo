@@ -2,15 +2,14 @@ package demo.uz.service;
 
 import demo.uz.controller.AdminController;
 import demo.uz.controller.StaffController;
-import demo.uz.utill.MD5Utill;
-import demo.uz.dto.Profile;
 import demo.uz.controller.StudentController;
+import demo.uz.dto.Profile;
 import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
+import demo.uz.repository.ProfileRepository;
+import demo.uz.utill.MD5Utill;
 
 import java.time.LocalDateTime;
-
-import static demo.uz.conteiner.ComponentContainer.*;
 
 public class AuthService {
 
@@ -19,6 +18,12 @@ public class AuthService {
     private AdminController adminController ;
 
     private StaffController staffController ;
+
+    private ProfileRepository profileRepository;
+
+    public void setProfileRepository(ProfileRepository profileRepository) {
+        this.profileRepository = profileRepository;
+    }
 
     public void setStaffController(StaffController staffController) {
         this.staffController = staffController;

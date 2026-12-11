@@ -7,9 +7,6 @@ import demo.uz.repository.CategoryRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 
-
-
-
 public class CategoryService {
 
     private CategoryRepository categoryRepository;
