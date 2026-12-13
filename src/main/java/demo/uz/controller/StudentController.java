@@ -1,16 +1,14 @@
 package demo.uz.controller;
 
 import demo.uz.conteiner.ComponentContainer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import static demo.uz.conteiner.ComponentContainer.*;
-
+@Component
 public class StudentController {
-
+    @Autowired
     private ComponentContainer componentContainer;
-
-    public void setComponentContainer(ComponentContainer componentContainer) {
-        this.componentContainer = componentContainer;
-    }
 
     public void start() {
         boolean loop = true;
@@ -57,5 +55,9 @@ public class StudentController {
         System.out.print("Enter Action");
         return componentContainer.getScannerNumber().nextInt();
 
+    }
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
     }
 }

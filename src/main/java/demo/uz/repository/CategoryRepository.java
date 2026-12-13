@@ -1,12 +1,13 @@
 package demo.uz.repository;
 
 import demo.uz.dto.Category;
+import org.springframework.stereotype.Component;
 
 import java.sql.*;
 import java.util.LinkedList;
 import java.util.List;
 
-
+@Component
 public class CategoryRepository {
 
     public Category getByCategory(String title){

@@ -2,25 +2,17 @@ package demo.uz.controller;
 
 
 import demo.uz.conteiner.ComponentContainer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
+@Component
 public class AdminController {
-     private ComponentContainer componentContainer;
-
-    public void setComponentContainer(ComponentContainer componentContainer) {
-        this.componentContainer = componentContainer;
-    }
-
+    @Autowired
+    private ComponentContainer componentContainer;
+    @Autowired
     private BookController bookController ;
-
+    @Autowired
     private CategoryController categoryController;
-
-    public void setBookController(BookController bookController) {
-        this.bookController = bookController;
-    }
-
-    public void setCategoryController(CategoryController categoryController) {
-        this.categoryController = categoryController;
-    }
 
     public void start() {
         boolean loop = true;
@@ -53,7 +45,6 @@ public class AdminController {
         }
     }
 
-
     public  void showMain(){
         System.out.println("***  Main  ***");
         System.out.println("1. Book ");
@@ -67,5 +58,17 @@ public class AdminController {
     public  int getAction(){
         System.out.println("Enter action :");
         return componentContainer.getScannerNumber().nextInt();
+    }
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
+
+    public void setBookController(BookController bookController) {
+        this.bookController = bookController;
+    }
+
+    public void setCategoryController(CategoryController categoryController) {
+        this.categoryController = categoryController;
     }
 }

@@ -3,17 +3,15 @@ package demo.uz.service;
 
 import demo.uz.dto.Category;
 import demo.uz.repository.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.List;
-
+@Component
 public class CategoryService {
-
+    @Autowired
     private CategoryRepository categoryRepository;
-
-    public void setCategoryRepository(CategoryRepository categoryRepository) {
-        this.categoryRepository = categoryRepository;
-    }
 
     public void create(Category category){
 
@@ -58,5 +56,9 @@ public class CategoryService {
         }else {
             System.out.println(" delet qilinmadi ");
         }
+    }
+
+    public void setCategoryRepository(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
     }
 }

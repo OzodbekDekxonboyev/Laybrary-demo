@@ -1,9 +1,11 @@
 package demo.uz.repository;
 
+import org.springframework.stereotype.Component;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
-
+@Component
 public class TableRepository {
 
     public void createdTable(){
@@ -56,5 +58,4 @@ public class TableRepository {
 
         }
     }
-
 }

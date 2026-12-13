@@ -4,24 +4,18 @@ import demo.uz.dto.Book;
 import demo.uz.dto.Category;
 import demo.uz.repository.BookRepostry;
 import demo.uz.repository.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-
+@Component
 public class BookService {
-
+    @Autowired
     private CategoryRepository categoryRepository;
-
+    @Autowired
     private BookRepostry bookRepository;
-
-    public void setCategoryRepository(CategoryRepository categoryRepository) {
-        this.categoryRepository = categoryRepository;
-    }
-
-    public void setBookRepository(BookRepostry bookRepository) {
-        this.bookRepository = bookRepository;
-    }
 
     public void add(Book book) {
         if (!isValide(book)) {
@@ -74,5 +68,13 @@ public class BookService {
         bookList.forEach(book -> {
             System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());
         });
+    }
+
+    public void setCategoryRepository(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
+
+    public void setBookRepository(BookRepostry bookRepository) {
+        this.bookRepository = bookRepository;
     }
 }

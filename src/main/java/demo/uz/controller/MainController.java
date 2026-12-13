@@ -6,39 +6,21 @@ import demo.uz.dto.Profile;
 import demo.uz.repository.TableRepository;
 import demo.uz.service.AuthService;
 import demo.uz.service.InitService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-
+@Component
 public class  MainController {
-
+    @Autowired
     private Profile profile;
-
+    @Autowired
     private ComponentContainer componentContainer;
-
+    @Autowired
     private  AuthService authService ;
-
+    @Autowired
     private InitService initService ;
-
+    @Autowired
     private TableRepository tableRepository ;
-
-    public void setProfile(Profile profile) {
-        this.profile = profile;
-    }
-
-    public void setComponentContainer(ComponentContainer componentContainer) {
-        this.componentContainer = componentContainer;
-    }
-
-    public void setInitService(InitService initService) {
-        this.initService = initService;
-    }
-
-    public void setAuthService(AuthService authService) {
-        this.authService = authService;
-    }
-
-    public void setTableRepository(TableRepository tableRepository) {
-        this.tableRepository = tableRepository;
-    }
 
     public void start() {
         tableRepository.createdTable();
@@ -73,12 +55,12 @@ public class  MainController {
     }
 
     private void bookList() {
-        
+
     }
 
     public  void showMain(){
         System.out.println("***Main***");
-        System.out.println("1.BookList");
+        System.out.println("1. BookList");
         System.out.println("2. Search");
         System.out.println("3. ByCategory");
         System.out.println("4. Login ");
@@ -121,12 +103,31 @@ public class  MainController {
         System.out.println("Enter Phone :");
         String phone = componentContainer.getScannerTxt().next();
 
-        Profile profile = new Profile();
         profile.setName(name.trim());
         profile.setSurname(surname.trim());
         profile.setLogin(login.trim());
         profile.setPassword(password.trim());
         profile.setPhone(phone.trim());
         authService.registration(profile);
+    }
+
+    public void setProfile(Profile profile) {
+        this.profile = profile;
+    }
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
+
+    public void setInitService(InitService initService) {
+        this.initService = initService;
+    }
+
+    public void setAuthService(AuthService authService) {
+        this.authService = authService;
+    }
+
+    public void setTableRepository(TableRepository tableRepository) {
+        this.tableRepository = tableRepository;
     }
 }

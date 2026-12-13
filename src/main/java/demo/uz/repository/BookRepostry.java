@@ -2,14 +2,13 @@ package demo.uz.repository;
 
 import demo.uz.dto.Book;
 import demo.uz.dto.Category;
+import org.springframework.stereotype.Component;
 
 import java.sql.*;
 import java.util.LinkedList;
 import java.util.List;
-
+@Component
 public class BookRepostry {
-
-
 
     public int save(Book book){
         int effectedRows ;
@@ -127,7 +126,5 @@ public class BookRepostry {
         return bookList;
 
     }
-
-
 }
 

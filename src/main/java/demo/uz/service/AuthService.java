@@ -8,30 +8,20 @@ import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
 import demo.uz.repository.ProfileRepository;
 import demo.uz.utill.MD5Utill;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
-
+@Component
 public class AuthService {
-
+    @Autowired
     private StudentController studentController;
-
+    @Autowired
     private AdminController adminController ;
-
+    @Autowired
     private StaffController staffController ;
-
+    @Autowired
     private ProfileRepository profileRepository;
-
-    public void setProfileRepository(ProfileRepository profileRepository) {
-        this.profileRepository = profileRepository;
-    }
-
-    public void setStaffController(StaffController staffController) {
-        this.staffController = staffController;
-    }
-
-    public void setAdminController(AdminController adminController) {
-        this.adminController = adminController;
-    }
 
     public void setStudentController(StudentController studentController) {
         this.studentController = studentController;
@@ -122,6 +112,18 @@ public class AuthService {
             }
         }
         return true;
+    }
+
+    public void setProfileRepository(ProfileRepository profileRepository) {
+        this.profileRepository = profileRepository;
+    }
+
+    public void setStaffController(StaffController staffController) {
+        this.staffController = staffController;
+    }
+
+    public void setAdminController(AdminController adminController) {
+        this.adminController = adminController;
     }
 
 }

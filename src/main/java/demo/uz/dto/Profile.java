@@ -2,9 +2,12 @@ package demo.uz.dto;
 
 import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+@Component
 public class Profile {
     private Integer id;
     private String name;

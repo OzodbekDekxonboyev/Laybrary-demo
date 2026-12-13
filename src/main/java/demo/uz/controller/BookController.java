@@ -4,29 +4,23 @@ package demo.uz.controller;
 import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Book;
 import demo.uz.service.BookService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 
 
 
-
+@Component
 public class BookController {
-
+    @Autowired
     private ComponentContainer componentContainer;
-
-    public void setComponentContainer(ComponentContainer componentContainer) {
-        this.componentContainer = componentContainer;
-    }
+    @Autowired
+    private BookService bookService;
 
     public void bookList() {
         System.out.println("---- Kitoblar ro'yxati ----");
         bookService.all();
-    }
-
-    private BookService bookService;
-
-    public void setBookService(BookService bookService) {
-        this.bookService = bookService;
     }
 
     public void start() {
@@ -110,6 +104,14 @@ public class BookController {
 
         bookService.search(query);
 
+    }
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
+
+    public void setBookService(BookService bookService) {
+        this.bookService = bookService;
     }
 
 

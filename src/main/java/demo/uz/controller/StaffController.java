@@ -1,21 +1,16 @@
 package demo.uz.controller;
 
 import demo.uz.conteiner.ComponentContainer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import static demo.uz.conteiner.ComponentContainer.*;
-
+@Component
 public class StaffController {
+    @Autowired
     private ComponentContainer componentContainer;
-
+    @Autowired
     private BookController bookController;
-
-    public void setComponentContainer(ComponentContainer componentContainer) {
-        this.componentContainer = componentContainer;
-    }
-
-    public void setBookController(BookController bookController) {
-        this.bookController = bookController;
-    }
 
     public void start() {
         boolean loop = true;
@@ -49,5 +44,13 @@ public class StaffController {
     public  int getAction(){
         System.out.println("Enter action :");
         return componentContainer.getScannerNumber().nextInt();
+    }
+
+    public void setComponentContainer(ComponentContainer componentContainer) {
+        this.componentContainer = componentContainer;
+    }
+
+    public void setBookController(BookController bookController) {
+        this.bookController = bookController;
     }
 }

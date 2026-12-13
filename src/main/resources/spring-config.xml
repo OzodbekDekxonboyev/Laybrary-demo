@@ -1,58 +1,42 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
-       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-       xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
 
-    <bean id="mainController"  class="demo.uz.controller.MainController" autowire="byName">
-<!--        <property name="authService" ref="authService"/>-->
-<!--        <property name="initService" ref="initService"/>-->
-<!--        <property name="tableRepository" ref="tableRepository"/>-->
-<!--        <property name="componentContainer" ref="componentContainer"/>-->
-<!--        <property name="profile" ref="profile"/>-->
-
-    </bean>
-
-    <bean id="authService"  class="demo.uz.service.AuthService" autowire="byName"/>
-<!--        <property name="studentController" ref="studentController"/>-->
-<!--        <property name="adminController" ref="adminController"/>-->
-<!--        <property name="staffController" ref="staffController"/>-->
-<!--        <property name="profileRepository" ref="profileRepository"/>-->
-
-
-    <bean id="initService"  class="demo.uz.service.InitService" autowire="byName"/>
-<!--        <property name="profileRepository" ref="profileRepository"/>-->
+    <context:component-scan base-package="demo.uz"/>
+<!--    <bean id="mainController"  class="demo.uz.controller.MainController" autowire="byName"/>-->
 
 
 
-    <bean id="categoryController"  class="demo.uz.controller.CategoryController" autowire="byName"/>
-<!--        <property name="categoryService" ref="categoryService"/>-->
-<!--        <property name="componentContainer" ref="componentContainer"/>-->
-<!--        <property name="category" ref="category"/>-->
-    <bean id="bookController" class="demo.uz.controller.BookController" autowire="byName"/>
-<!--        <property name="bookService" ref="bookService"/>-->
-<!--        <property name="componentContainer" ref="componentContainer"/>-->
 
-    <bean id="tableRepository" class="demo.uz.repository.TableRepository"/>
-    <bean id="studentController" class="demo.uz.controller.StudentController"/>
-    <bean id="adminController" name="adminController" class="demo.uz.controller.AdminController" autowire="byName"/>
-<!--        <property name="categoryController" ref="categoryController"/>-->
-<!--        <property name="bookController" ref="bookController"/>-->
-<!--        <property name="componentContainer" ref="componentContainer"/>-->
-    <bean id="staffController" class="demo.uz.controller.StaffController" autowire="byName"/>
-<!--        <property name="bookController" ref="bookController"/>-->
-<!--        <property name="componentContainer" ref="componentContainer"/>-->
+<!--    <bean id="authService"  class="demo.uz.service.AuthService" autowire="byName"/>-->
 
-    <bean id="profileRepository" class="demo.uz.repository.ProfileRepository"/>
-    <bean id="categoryService" class="demo.uz.service.CategoryService" autowire="byName"/>
-<!--        <property name="categoryRepository" ref="categoryRepository"/>-->
 
-    <bean id="categoryRepository" class="demo.uz.repository.CategoryRepository"/>
-    <bean id="bookService" class="demo.uz.service.BookService" autowire="byName"/>
-<!--        <property name="categoryRepository" ref="categoryRepository"/>-->
-<!--        <property name="bookRepository" ref="bookRepository"/>-->
+<!--    <bean id="initService"  class="demo.uz.service.InitService" autowire="byName"/>-->
 
-    <bean id="bookRepository" class="demo.uz.repository.BookRepostry"/>
-    <bean id="componentContainer" class="demo.uz.conteiner.ComponentContainer"/>
-    <bean id="profile" class="demo.uz.dto.Profile"/>
-    <bean id="category" class="demo.uz.dto.Category"/>
+
+
+
+<!--    <bean id="categoryController"  class="demo.uz.controller.CategoryController" autowire="byName"/>-->
+
+<!--    <bean id="bookController" class="demo.uz.controller.BookController" autowire="byName"/>-->
+
+<!--    <bean id="tableRepository" class="demo.uz.repository.TableRepository"/>-->
+<!--    <bean id="studentController"  class="demo.uz.controller.StudentController" autowire="byName"/>-->
+<!--    <bean id="adminController" class="demo.uz.controller.AdminController" autowire="byName"/>-->
+
+<!--    <bean id="staffController" class="demo.uz.controller.StaffController" autowire="byName"/>-->
+
+
+<!--    <bean id="profileRepository" class="demo.uz.repository.ProfileRepository"/>-->
+<!--    <bean id="categoryService" class="demo.uz.service.CategoryService" autowire="byName"/>-->
+
+<!--    <bean id="categoryRepository" class="demo.uz.repository.CategoryRepository"/>-->
+<!--    <bean id="bookService" class="demo.uz.service.BookService" autowire="byName"/>-->
+
+<!--    <bean id="bookRepository" class="demo.uz.repository.BookRepostry"/>-->
+<!--    <bean id="componentContainer" class="demo.uz.conteiner.ComponentContainer" autowire="byName"/>-->
+<!--    <bean id="profile" class="demo.uz.dto.Profile"/>-->
+<!--    <bean id="category" class="demo.uz.dto.Category"/>-->
 </beans>

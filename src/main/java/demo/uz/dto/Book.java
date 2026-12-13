@@ -1,9 +1,11 @@
 package demo.uz.dto;
 
+import org.springframework.stereotype.Component;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-
 public class Book {
+
     private  Integer id ;
 
     private String title ;

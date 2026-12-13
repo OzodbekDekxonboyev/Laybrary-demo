@@ -1,7 +1,9 @@
 package demo.uz.dto;
 
 import java.time.LocalDateTime;
+import org.springframework.stereotype.Component;
 
+@Component
 public class Category {
     private Integer id;
     private  String title;
