@@ -10,9 +10,10 @@ import demo.uz.repository.ProfileRepository;
 import demo.uz.utill.MD5Utill;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-@Component
+@Service
 public class AuthService {
     @Autowired
     private StudentController studentController;

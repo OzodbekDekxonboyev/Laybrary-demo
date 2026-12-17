@@ -8,8 +8,9 @@ import demo.uz.service.AuthService;
 import demo.uz.service.InitService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Controller;
 
-@Component
+@Controller
 public class  MainController {
     @Autowired
     private Profile profile;

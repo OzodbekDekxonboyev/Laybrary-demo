@@ -4,9 +4,10 @@ import demo.uz.dto.Profile;
 import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
-@Component
+@Repository
 public class ProfileRepository {
     public Profile getByLogin(String login ){
         String sql = "select * from profile where login=?";

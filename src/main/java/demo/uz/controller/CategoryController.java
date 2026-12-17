@@ -6,9 +6,10 @@ import demo.uz.dto.Category;
 import demo.uz.service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Controller;
 
 import static demo.uz.conteiner.ComponentContainer.*;
-@Component
+@Controller
 public class CategoryController {
     @Autowired
     private ComponentContainer componentContainer;

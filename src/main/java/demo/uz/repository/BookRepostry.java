@@ -3,11 +3,12 @@ package demo.uz.repository;
 import demo.uz.dto.Book;
 import demo.uz.dto.Category;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
 import java.util.LinkedList;
 import java.util.List;
-@Component
+@Repository
 public class BookRepostry {
 
     public int save(Book book){

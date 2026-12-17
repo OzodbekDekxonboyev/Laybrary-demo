@@ -1,11 +1,12 @@
 package demo.uz.repository;
 
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-@Component
+@Repository
 public class ConnectionRepository {
 
     public  static Connection getConnection(){

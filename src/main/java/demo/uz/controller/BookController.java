@@ -6,12 +6,13 @@ import demo.uz.dto.Book;
 import demo.uz.service.BookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Controller;
 
 import java.time.LocalDate;
 
 
 
-@Component
+@Controller
 public class BookController {
     @Autowired
     private ComponentContainer componentContainer;

@@ -3,9 +3,10 @@ package demo.uz.controller;
 import demo.uz.conteiner.ComponentContainer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Controller;
 
 import static demo.uz.conteiner.ComponentContainer.*;
-@Component
+@Controller
 public class StaffController {
     @Autowired
     private ComponentContainer componentContainer;
