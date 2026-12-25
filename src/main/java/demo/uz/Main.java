@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 public class Main {
     public static void main(String[] args) {
 //        ApplicationContext context = new ClassPathXmlApplicationContext("spring-config.xml");
-        ApplicationContext context = new AnnotationConfigApplicationContext("demo.uz");
+        ApplicationContext context = new AnnotationConfigApplicationContext(MainController.class);
         MainController mainController = (MainController) context.getBean("mainController");
         mainController.start();
         System.out.println("datur yakunlandi ");

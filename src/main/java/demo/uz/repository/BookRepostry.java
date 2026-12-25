@@ -2,6 +2,10 @@ package demo.uz.repository;
 
 import demo.uz.dto.Book;
 import demo.uz.dto.Category;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.PreparedStatementSetter;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
@@ -10,6 +14,8 @@ import java.util.LinkedList;
 import java.util.List;
 @Repository
 public class BookRepostry {
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     public int save(Book book){
         int effectedRows ;
@@ -44,12 +50,16 @@ public class BookRepostry {
     public List<Book> getAll(){
         Connection connection = ConnectionRepository.getConnection();
         List<Book>  bookList = new LinkedList<>();
-
+        String sql = "select b.*, c.title as category_name " +
+                " from book as b  " +
+                " inner join category as c on  c.id=b.category_id " +
+                " where b.visible = true order by b. id asc ";
         try {
             PreparedStatement preparedStatement=connection.prepareStatement("select b.*, c.title as category_name " +
                     " from book as b  " +
                     " inner join category as c on  c.id=b.category_id " +
                     " where b.visible = true order by b. id asc ");
+
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()){
                 Book book = new Book();
@@ -83,9 +93,9 @@ public class BookRepostry {
     }
 
     public List<Book> search(String query){
+
         Connection connection = ConnectionRepository.getConnection();
         List<Book> bookList = new LinkedList<>();
-
         try {
             PreparedStatement preparedStatement=connection.prepareStatement("select b.*, c.title as category_name " +
                     " from book as b  " +

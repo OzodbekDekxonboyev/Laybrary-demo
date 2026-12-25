@@ -57,25 +57,31 @@ public class BookService {
 
     public  void all(){
         List<Book> bookList = bookRepository.getAll();
-
+        System.out.printf("-------------------------------------------------------------------%n");
+        System.out.printf("                               Book list                        %n");
+        System.out.printf("-------------------------------------------------------------------%n");
+        System.out.printf("| %-4s | %-20s | %-15s | %-15s |%n", "Id", "Title", "Author", "Category name");
+        System.out.printf("-------------------------------------------------------------------%n");
         bookList.forEach(book -> {
-            System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());
+            System.out.printf("| %-4d | %-20s | %-15s | %-15s |%n", book.getId(), book.getTitle(), book.getAuthor(), book.getCategory().getTitle());
         });
+        System.out.printf("-------------------------------------------------------------------%n");
     }
 
     public  void search(String query ){
         List<Book> bookList = bookRepository.search(query);
-
         bookList.forEach(book -> {
             System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());
         });
     }
 
-    public void setCategoryRepository(CategoryRepository categoryRepository) {
-        this.categoryRepository = categoryRepository;
+    public void delete(Integer bookId) {
+        int effectedRows = bookRepository.delete(bookId);
+        if (effectedRows == 1) {
+            System.out.println("Book deleted");
+        } else {
+            System.out.println("Book not deleted");
+        }
     }
 
-    public void setBookRepository(BookRepostry bookRepository) {
-        this.bookRepository = bookRepository;
-    }
 }

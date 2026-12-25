@@ -5,11 +5,15 @@ import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Profile;
 import demo.uz.repository.TableRepository;
 import demo.uz.service.AuthService;
+import demo.uz.service.BookService;
 import demo.uz.service.InitService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.ComponentScans;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
 
+@ComponentScan(basePackages = "demo.uz")
 @Controller
 public class  MainController {
     @Autowired
@@ -22,6 +26,8 @@ public class  MainController {
     private InitService initService ;
     @Autowired
     private TableRepository tableRepository ;
+    @Autowired
+    private BookService bookService;
 
     public void start() {
         tableRepository.createdTable();
@@ -32,7 +38,7 @@ public class  MainController {
             int action = getAction();
             switch (action){
                 case 1:
-                    bookList();
+                    bookService.all();
                     break;
                 case 2:
                     ///
@@ -67,6 +73,7 @@ public class  MainController {
         System.out.println("4. Login ");
         System.out.println("5. Registration ");
         System.out.println("0. Exit ");
+        
     }
 
     public  int getAction(){
@@ -110,25 +117,5 @@ public class  MainController {
         profile.setPassword(password.trim());
         profile.setPhone(phone.trim());
         authService.registration(profile);
-    }
-
-    public void setProfile(Profile profile) {
-        this.profile = profile;
-    }
-
-    public void setComponentContainer(ComponentContainer componentContainer) {
-        this.componentContainer = componentContainer;
-    }
-
-    public void setInitService(InitService initService) {
-        this.initService = initService;
-    }
-
-    public void setAuthService(AuthService authService) {
-        this.authService = authService;
-    }
-
-    public void setTableRepository(TableRepository tableRepository) {
-        this.tableRepository = tableRepository;
     }
 }
