@@ -20,6 +20,7 @@ public class CategoryService {
             System.out.println("Kategoriya nomi 3-100 belgi bo'lishi kerak.");
             return;
         }
+        category.setTitle(category.getTitle().trim());
         Category exsist = categoryRepository.getByCategory(category.getTitle());
         if (exsist!=null){
             System.out.println("Bunday kategoriya nomi allaqachon mavjud.");

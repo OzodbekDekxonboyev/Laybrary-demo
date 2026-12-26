@@ -23,9 +23,15 @@ public class TakenBookService {
 
     @Transactional
     public boolean borrow(Profile actor, Integer studentId, Integer bookId) {
-        if (actor == null || (actor.getRole() != ProfileRole.STUDENT && actor.getRole() != ProfileRole.STAFF
-                && actor.getRole() != ProfileRole.ADMIN)) {
+        if (actor == null || actor.getId() == null) {
             System.out.println("Kitob berish uchun ruxsat yo'q.");
+            return false;
+        }
+        actor = profileRepository.getById(actor.getId());
+        if (actor == null || actor.getStatus() != ProfileStatus.ACTIVE
+                || (actor.getRole() != ProfileRole.STUDENT && actor.getRole() != ProfileRole.STAFF
+                && actor.getRole() != ProfileRole.ADMIN)) {
+            System.out.println("Faol foydalanuvchi hisobi talab qilinadi.");
             return false;
         }
         if (actor.getRole() == ProfileRole.STUDENT && !actor.getId().equals(studentId)) {
@@ -55,13 +61,24 @@ public class TakenBookService {
 
     @Transactional
     public boolean returnForStudent(Profile student, Integer loanId) {
+        Profile current = student == null || student.getId() == null ? null : profileRepository.getById(student.getId());
+        if (current == null || current.getRole() != ProfileRole.STUDENT || current.getStatus() != ProfileStatus.ACTIVE) {
+            System.out.println("Faol talaba hisobi talab qilinadi.");
+            return false;
+        }
         int rows = takenBookRepository.returnForStudent(loanId, student.getId(), Date.valueOf(LocalDate.now()));
         printReturnResult(rows);
         return rows == 1;
     }
 
     @Transactional
-    public boolean returnByStaff(Integer loanId) {
+    public boolean returnByStaff(Profile actor, Integer loanId) {
+        Profile current = actor == null || actor.getId() == null ? null : profileRepository.getById(actor.getId());
+        if (current == null || current.getStatus() != ProfileStatus.ACTIVE
+                || (current.getRole() != ProfileRole.STAFF && current.getRole() != ProfileRole.ADMIN)) {
+            System.out.println("Kitob qaytarishni qayd etish uchun faol xodim hisobi talab qilinadi.");
+            return false;
+        }
         int rows = takenBookRepository.returnByStaff(loanId, Date.valueOf(LocalDate.now()));
         printReturnResult(rows);
         return rows == 1;

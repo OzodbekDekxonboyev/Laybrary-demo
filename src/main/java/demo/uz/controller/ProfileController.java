@@ -40,6 +40,13 @@ public class ProfileController {
     }
 
     private void changeStatus(Profile actor) {
+        Profile currentActor = actor == null || actor.getId() == null ? null : profileRepository.getById(actor.getId());
+        if (currentActor == null || currentActor.getStatus() != ProfileStatus.ACTIVE
+                || (currentActor.getRole() != ProfileRole.ADMIN && currentActor.getRole() != ProfileRole.STAFF)) {
+            System.out.println("Hisob faol emas yoki profil boshqarishga ruxsat yo'q.");
+            return;
+        }
+        actor = currentActor;
         int id = componentContainer.readInt("Profil ID: ");
         Profile target = profileRepository.getById(id);
         if (target == null || target.getId().equals(actor.getId())

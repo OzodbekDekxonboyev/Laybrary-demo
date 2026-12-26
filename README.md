@@ -15,16 +15,16 @@ $env:INIT_ADMIN_LOGIN = 'admin'
 $env:INIT_ADMIN_PASSWORD = 'xavfsiz-vaqtinchalik-parol'
 ```
 
-`INIT_ADMIN_LOGIN` va `INIT_ADMIN_PASSWORD` birinchi ishga tushirishэд л анхны admin үүсгэнэ; нууц утгууд source кодод хадгалагдахгүй. `INIT_ADMIN_NAME`, `INIT_ADMIN_SURNAME`, `INIT_ADMIN_PHONE` нь сонголтоор тохируулна.
+`INIT_ADMIN_LOGIN` va `INIT_ADMIN_PASSWORD` birinchi ishga tushirishda boshlang'ich administrator yaratadi; maxfiy qiymatlar manba kodida saqlanmaydi. `INIT_ADMIN_NAME`, `INIT_ADMIN_SURNAME` va `INIT_ADMIN_PHONE` ixtiyoriy sozlamalardir.
 
-3. Maven ашиглан тест ажиллуулж, консол аппыг асаана:
+3. Maven yordamida testlarni ishga tushiring va konsol ilovasini boshlang:
 
 ```text
 mvn test
 mvn exec:java -Dexec.mainClass=demo.uz.Main
 ```
 
-Жадвалууд эхний удаа ажиллахад автоматаар үүснэ. `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` тодорхойгүй бол кодын default нь `library_db`, `postgres`, хоосон password; бодит орчинд өөрийн тохиргоог өгнө.
+Jadvallar birinchi ishga tushganda avtomatik yaratiladi. `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` ko'rsatilmasa, koddagi standart qiymatlar `library_db`, `postgres` va bo'sh paroldir; amaliy muhitda o'zingizga mos qiymatlarni kiriting.
 
 ## Гол өгөгдлийн дүрэм
 

@@ -18,6 +18,12 @@ public class BookService {
     private BookRepostry bookRepository;
 
     public void add(Book book) {
+        if (book == null) {
+            System.out.println("Kitob ma'lumotlari talab qilinadi.");
+            return;
+        }
+        book.setTitle(book.getTitle() == null ? null : book.getTitle().trim());
+        book.setAuthor(book.getAuthor() == null ? null : book.getAuthor().trim());
         if (!isValide(book)) {
             return;
         }
@@ -39,6 +45,9 @@ public class BookService {
     }
 
     public boolean isValide(Book book){
+        if (book == null) {
+            return false;
+        }
         if(book.getTitle()==null || book.getTitle().isBlank()||book.getTitle().trim().length()<3){
             System.out.println("Kitob nomi kamida 3 ta belgidan iborat bo'lishi kerak.");
             return false;
@@ -102,6 +111,9 @@ public class BookService {
     }
 
     private String shortText(String value, int maxLength) {
+        if (value == null) {
+            return "-";
+        }
         return value.length() <= maxLength ? value : value.substring(0, maxLength - 1) + "…";
     }
 

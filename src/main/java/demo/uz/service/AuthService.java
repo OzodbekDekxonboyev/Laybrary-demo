@@ -1,8 +1,5 @@
 package demo.uz.service;
 
-import demo.uz.controller.AdminController;
-import demo.uz.controller.StaffController;
-import demo.uz.controller.StudentController;
 import demo.uz.dto.Profile;
 import demo.uz.enums.ProfileRole;
 import demo.uz.enums.ProfileStatus;
@@ -15,46 +12,31 @@ import java.time.LocalDateTime;
 @Service
 public class AuthService {
     @Autowired
-    private StudentController studentController;
-    @Autowired
-    private AdminController adminController ;
-    @Autowired
-    private StaffController staffController ;
-    @Autowired
     private ProfileRepository profileRepository;
     @Autowired
     private PasswordHasher passwordHasher;
 
-    public void setStudentController(StudentController studentController) {
-        this.studentController = studentController;
-    }
-
-    public void login(String login, String password){
+    public Profile login(String login, String password){
         Profile profile =  profileRepository.getByLogin(login);
         if (profile == null || !passwordHasher.matches(password, profile.getPassword())) {
             System.out.println("Login yoki parol noto'g'ri.");
-            return;
+            return null;
         }
         if (profile.getStatus() != ProfileStatus.ACTIVE){
             System.out.println("Hisob bloklangan. Administrator yoki xodimga murojaat qiling.");
-            return;
+            return null;
         }
         if (passwordHasher.needsUpgrade(profile.getPassword())) {
             profileRepository.updatePassword(profile.getId(), passwordHasher.hash(password));
         }
-        if (profile.getRole() == ProfileRole.STUDENT) {
-            studentController.start(profile);
-        } else if (profile.getRole() == ProfileRole.ADMIN) {
-            adminController.start(profile);
-        } else if (profile.getRole() == ProfileRole.STAFF) {
-            staffController.start(profile);
-        }
+        return profile;
     }
 
     public boolean registration(Profile profile) {
         if (!isValide(profile)) {
             return false;
         }
+        normalizeProfile(profile);
         if (profileRepository.getByLogin(profile.getLogin()) != null) {
             System.out.println("Bu login allaqachon ishlatilgan.");
             return false;
@@ -74,13 +56,16 @@ public class AuthService {
     }
 
     public boolean createStaff(Profile actor, Profile staff) {
-        if (actor == null || actor.getRole() != ProfileRole.ADMIN) {
+        Profile currentActor = actor == null || actor.getId() == null ? null : profileRepository.getById(actor.getId());
+        if (currentActor == null || currentActor.getStatus() != ProfileStatus.ACTIVE
+                || currentActor.getRole() != ProfileRole.ADMIN) {
             System.out.println("Xodim hisobini faqat administrator yaratishi mumkin.");
             return false;
         }
         if (!isValide(staff)) {
             return false;
         }
+        normalizeProfile(staff);
         if (profileRepository.getByLogin(staff.getLogin()) != null) {
             System.out.println("Bu login allaqachon ishlatilgan.");
             return false;
@@ -115,20 +100,19 @@ public class AuthService {
         return value != null && value.trim().length() >= min && value.trim().length() <= max;
     }
 
+    private void normalizeProfile(Profile profile) {
+        profile.setName(profile.getName().trim());
+        profile.setSurname(profile.getSurname().trim());
+        profile.setLogin(profile.getLogin().trim());
+        profile.setPhone(profile.getPhone().trim());
+    }
+
     public boolean isValidPhone(String input) {
         return input != null && input.matches("998[0-9]{9}");
     }
 
     public void setProfileRepository(ProfileRepository profileRepository) {
         this.profileRepository = profileRepository;
-    }
-
-    public void setStaffController(StaffController staffController) {
-        this.staffController = staffController;
-    }
-
-    public void setAdminController(AdminController adminController) {
-        this.adminController = adminController;
     }
 
 }

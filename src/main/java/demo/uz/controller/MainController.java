@@ -2,6 +2,8 @@ package demo.uz.controller;
 
 
 import demo.uz.conteiner.ComponentContainer;
+import demo.uz.dto.Profile;
+import demo.uz.enums.ProfileRole;
 import demo.uz.repository.TableRepository;
 import demo.uz.service.AuthService;
 import demo.uz.service.BookService;
@@ -24,6 +26,12 @@ public class  MainController {
     private BookService bookService;
     @Autowired
     private CategoryService categoryService;
+    @Autowired
+    private StudentController studentController;
+    @Autowired
+    private StaffController staffController;
+    @Autowired
+    private AdminController adminController;
 
     public void start() {
         tableRepository.createdTable();
@@ -87,7 +95,17 @@ public class  MainController {
     public  void login(){
         String login = componentContainer.readLine("Login: ");
         String password = componentContainer.readLine("Parol: ");
-        authService.login(login,password);
+        Profile profile = authService.login(login, password);
+        if (profile == null) {
+            return;
+        }
+        if (profile.getRole() == ProfileRole.STUDENT) {
+            studentController.start(profile);
+        } else if (profile.getRole() == ProfileRole.STAFF) {
+            staffController.start(profile);
+        } else if (profile.getRole() == ProfileRole.ADMIN) {
+            adminController.start(profile);
+        }
 
     }
 

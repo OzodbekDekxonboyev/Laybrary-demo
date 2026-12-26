@@ -6,6 +6,8 @@ import demo.uz.dto.Category;
 import demo.uz.service.BookService;
 import demo.uz.service.CategoryService;
 import demo.uz.service.TakenBookService;
+import demo.uz.repository.ProfileRepository;
+import demo.uz.enums.ProfileStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
@@ -20,6 +22,8 @@ public class StudentController {
     private CategoryService categoryService;
     @Autowired
     private TakenBookService takenBookService;
+    @Autowired
+    private ProfileRepository profileRepository;
 
     public void start(Profile student) {
         System.out.println("Xush kelibsiz, " + student.getName() + ".");
@@ -27,6 +31,11 @@ public class StudentController {
         takenBookService.showLoans(takenBookService.overdueForStudent(student.getId()));
         boolean loop = true;
         while (loop){
+            Profile current = profileRepository.getById(student.getId());
+            if (current == null || current.getStatus() != ProfileStatus.ACTIVE) {
+                System.out.println("Hisob bloklangan yoki topilmadi. Tizimdan chiqdingiz.");
+                break;
+            }
             showMain();
             int action = componentContainer.readInt("Amal: ");
             switch (action){

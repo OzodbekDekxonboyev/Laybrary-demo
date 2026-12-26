@@ -5,6 +5,8 @@ import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Profile;
 import demo.uz.service.AuthService;
 import demo.uz.service.TakenBookService;
+import demo.uz.repository.ProfileRepository;
+import demo.uz.enums.ProfileStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -22,11 +24,18 @@ public class AdminController {
     private AuthService authService;
     @Autowired
     private TakenBookService takenBookService;
+    @Autowired
+    private ProfileRepository profileRepository;
 
     public void start(Profile admin) {
         boolean loop = true;
         System.out.println("Xush kelibsiz, administrator.");
         while (loop){
+            Profile current = profileRepository.getById(admin.getId());
+            if (current == null || current.getStatus() != ProfileStatus.ACTIVE) {
+                System.out.println("Hisob bloklangan yoki topilmadi. Tizimdan chiqdingiz.");
+                break;
+            }
             showMain();
             int action = componentContainer.readInt("Amal: ");
             switch (action){

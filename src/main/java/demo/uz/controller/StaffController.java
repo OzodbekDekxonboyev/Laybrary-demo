@@ -3,6 +3,8 @@ package demo.uz.controller;
 import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Profile;
 import demo.uz.service.TakenBookService;
+import demo.uz.repository.ProfileRepository;
+import demo.uz.enums.ProfileStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -18,11 +20,18 @@ public class StaffController {
     private ProfileController profileController;
     @Autowired
     private TakenBookService takenBookService;
+    @Autowired
+    private ProfileRepository profileRepository;
 
     public void start(Profile staff) {
         boolean loop = true;
         System.out.println("Xush kelibsiz, xodim.");
         while (loop){
+            Profile current = profileRepository.getById(staff.getId());
+            if (current == null || current.getStatus() != ProfileStatus.ACTIVE) {
+                System.out.println("Hisob bloklangan yoki topilmadi. Tizimdan chiqdingiz.");
+                break;
+            }
             showMain();
             int action = componentContainer.readInt("Amal: ");
             switch (action){
@@ -40,7 +49,7 @@ public class StaffController {
                     break;
                 case 5:
                     takenBookService.showLoans(takenBookService.activeLoans());
-                    takenBookService.returnByStaff(componentContainer.readInt("Qaytariladigan berish ID: "));
+                    takenBookService.returnByStaff(staff, componentContainer.readInt("Qaytariladigan berish ID: "));
                     break;
                 case 6:
                     showReports();
