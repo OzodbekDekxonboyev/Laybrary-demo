@@ -33,6 +33,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
+import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import java.awt.BorderLayout;
@@ -861,9 +862,12 @@ public class LibraryDesktopApp {
 
     private JButton button(String text, Color background) {
         JButton button = new JButton(text);
+        button.setUI(new BasicButtonUI());
         button.setFont(new Font("Segoe UI", Font.BOLD, 12));
         button.setForeground(background.equals(lightButtonColor()) ? TEXT : Color.WHITE);
         button.setBackground(background);
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
         button.setFocusPainted(false);
         button.setBorder(new EmptyBorder(11, 16, 11, 16));
         button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
@@ -872,10 +876,13 @@ public class LibraryDesktopApp {
 
     private JButton sidebarButton(String text) {
         JButton button = new JButton(text);
+        button.setUI(new BasicButtonUI());
         button.setHorizontalAlignment(SwingConstants.LEFT);
         button.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         button.setForeground(new Color(221, 229, 241));
         button.setBackground(NAVY);
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
         button.setFocusPainted(false);
         button.setBorder(new EmptyBorder(11, 10, 11, 8));
         button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
