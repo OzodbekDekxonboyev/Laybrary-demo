@@ -1,6 +1,5 @@
 package demo.uz.dto;
 
-import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -61,6 +60,10 @@ public class Book {
         return localDate;
     }
 
+    public void setPublishDate(LocalDate publishDate) {
+        this.localDate = publishDate;
+    }
+
     public void setLocalDate(LocalDate localDate) {
         this.localDate = localDate;
     }
@@ -74,6 +77,10 @@ public class Book {
     }
 
     public boolean getisVisible() {
+        return visible;
+    }
+
+    public boolean isVisible() {
         return visible;
     }
 

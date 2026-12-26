@@ -2,22 +2,16 @@ package demo.uz.controller;
 
 
 import demo.uz.conteiner.ComponentContainer;
-import demo.uz.dto.Profile;
 import demo.uz.repository.TableRepository;
 import demo.uz.service.AuthService;
 import demo.uz.service.BookService;
+import demo.uz.service.CategoryService;
 import demo.uz.service.InitService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.ComponentScans;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
 
-@ComponentScan(basePackages = "demo.uz")
 @Controller
 public class  MainController {
-    @Autowired
-    private Profile profile;
     @Autowired
     private ComponentContainer componentContainer;
     @Autowired
@@ -28,10 +22,12 @@ public class  MainController {
     private TableRepository tableRepository ;
     @Autowired
     private BookService bookService;
+    @Autowired
+    private CategoryService categoryService;
 
     public void start() {
         tableRepository.createdTable();
-        initService.initAdmin("ad4549940");
+        initService.initAdminFromEnvironment();
         boolean loop = true;
         while (loop){
             showMain();
@@ -41,10 +37,10 @@ public class  MainController {
                     bookService.all();
                     break;
                 case 2:
-                    ///
+                    bookService.showBooks(bookService.search(componentContainer.readLine("Qidiruv so'zi: ")));
                     break;
                 case 3:
-                    //
+                    categoryServiceList();
                     break;
                 case 4:
                     login();
@@ -61,61 +57,47 @@ public class  MainController {
         }
     }
 
-    private void bookList() {
-
+    private void categoryServiceList() {
+        java.util.List<demo.uz.dto.Category> categories = categoryService.getAll();
+        if (categories.isEmpty()) {
+            System.out.println("Kategoriyalar hozircha mavjud emas.");
+            return;
+        }
+        categories.forEach(category -> System.out.println(category.getId() + ". " + category.getTitle()));
+        int categoryId = componentContainer.readInt("Kategoriya ID: ");
+        bookService.showBooks(bookService.byCategory(categoryId));
     }
 
     public  void showMain(){
-        System.out.println("***Main***");
-        System.out.println("1. BookList");
-        System.out.println("2. Search");
-        System.out.println("3. ByCategory");
-        System.out.println("4. Login ");
-        System.out.println("5. Registration ");
-        System.out.println("0. Exit ");
+        System.out.println("*** Kutubxona ***");
+        System.out.println("1. Kitoblar ro'yxati");
+        System.out.println("2. Kitob qidirish");
+        System.out.println("3. Kategoriya bo'yicha ko'rish");
+        System.out.println("4. Tizimga kirish");
+        System.out.println("5. Talaba sifatida ro'yxatdan o'tish");
+        System.out.println("0. Chiqish");
         
     }
 
     public  int getAction(){
         System.out.println("Enter action :");
-        return componentContainer.getScannerNumber().nextInt();
+        return componentContainer.readInt("");
     }
 
     public  void login(){
-        System.out.print("Enter Login :");
-        String login = componentContainer.getScannerTxt().next();
-
-        System.out.println("Enter password :");
-        String password = componentContainer.getScannerTxt().next();
-
-        profile.setLogin(login);
-        profile.setPassword(password);
-
+        String login = componentContainer.readLine("Login: ");
+        String password = componentContainer.readLine("Parol: ");
         authService.login(login,password);
 
     }
 
     public void registration() {
-        System.out.print("Enter Name :");
-        String name = componentContainer.getScannerTxt().next();
-
-        System.out.println("Enter Surname");
-        String surname = componentContainer.getScannerTxt().next();
-
-        System.out.println("Enter Login :");
-        String login = componentContainer.getScannerTxt().next();
-
-        System.out.println("Enter Password :");
-        String password = componentContainer.getScannerTxt().next();
-
-        System.out.println("Enter Phone :");
-        String phone = componentContainer.getScannerTxt().next();
-
-        profile.setName(name.trim());
-        profile.setSurname(surname.trim());
-        profile.setLogin(login.trim());
-        profile.setPassword(password.trim());
-        profile.setPhone(phone.trim());
+        demo.uz.dto.Profile profile = new demo.uz.dto.Profile();
+        profile.setName(componentContainer.readLine("Ism: "));
+        profile.setSurname(componentContainer.readLine("Familiya: "));
+        profile.setLogin(componentContainer.readLine("Login: "));
+        profile.setPassword(componentContainer.readLine("Parol: "));
+        profile.setPhone(componentContainer.readLine("Telefon (998XXXXXXXXX): "));
         authService.registration(profile);
     }
 }

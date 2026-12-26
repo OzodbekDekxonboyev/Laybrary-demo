@@ -5,26 +5,20 @@ import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Category;
 import demo.uz.service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
 
-import static demo.uz.conteiner.ComponentContainer.*;
 @Controller
 public class CategoryController {
     @Autowired
     private ComponentContainer componentContainer;
     @Autowired
     private CategoryService categoryService ;
-    @Autowired
-    private Category category;
-
-
     public void start() {
         boolean loop = true;
         while (loop){
-            System.out.println("Welcomto Category !");
+            System.out.println("*** Kategoriyalar ***");
             showMain();
-            int action = getAction();
+            int action = componentContainer.readInt("Amal: ");
             switch (action){
                 case 1:
                     categoryList();
@@ -39,7 +33,7 @@ public class CategoryController {
                     loop = false;
                     break;
                 default:
-                    System.out.println(" not Enter local bre !");
+                    System.out.println("Noto'g'ri amal.");
             }
         }
     }
@@ -53,13 +47,12 @@ public class CategoryController {
     }
 
     public  int getAction(){
-        System.out.println("Enter action :");
-        return componentContainer.getScannerNumber().nextInt();
+        return componentContainer.readInt("Amal: ");
     }
 
     public void addCategory(){
-        System.out.print("Enter Title :");
-        String title = componentContainer.getScannerTxt().next();
+        String title = componentContainer.readLine("Kategoriya nomi: ");
+        Category category = new Category();
         category.setTitle(title);
         categoryService.create(category);
     }
@@ -69,14 +62,9 @@ public class CategoryController {
     }
 
     public  void deleteCategory(){
-        System.out.println("Enter  id ");
-        Integer  id = componentContainer.getScannerNumber().nextInt();
+        Integer id = componentContainer.readInt("O'chiriladigan kategoriya ID: ");
         categoryService.delete(id);
 
-    }
-
-    public void setCategory(Category category) {
-        this.category = category;
     }
 
     public void setComponentContainer(ComponentContainer componentContainer) {

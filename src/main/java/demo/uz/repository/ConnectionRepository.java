@@ -11,11 +11,15 @@ public class ConnectionRepository {
 
     public  static Connection getConnection(){
         try {
-            return DriverManager.getConnection("jdbc:postgresql://localhost:5432/db_lesson_jon","db_user_jon","12345");
+            return DriverManager.getConnection(setting("DB_URL", "jdbc:postgresql://localhost:5432/library_db"),
+                    setting("DB_USERNAME", "postgres"), setting("DB_PASSWORD", ""));
         } catch (SQLException e) {
             throw new RuntimeException(e);
-        }finally {
-
         }
+    }
+
+    private static String setting(String name, String defaultValue) {
+        String value = System.getenv(name);
+        return value == null || value.isBlank() ? defaultValue : value;
     }
 }

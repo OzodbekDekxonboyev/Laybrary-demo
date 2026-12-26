@@ -138,5 +138,5 @@ Tavsiya etiladigan maydonlar: `id`, `student_id` (profile tashqi kaliti), `book_
 
 ## 9. Joriy loyiha holati bo'yicha eslatma
 
-Repositorydagi kodda Java konsol menyulari, PostgreSQL ulanishi, profil/kategoriya/kitob jadvallari, talaba ro'yxatdan o'tkazish va kirish, kategoriya qo'shish/o'chirish hamda kitob qo'shish/ro'yxatlash/qidirish uchun boshlang'ich qismlar mavjud. Talaba kitob olish-qaytarish, `taken_book` jadvali, profil va xodimlarni boshqarish, bloklash, kategoriya bo'yicha qidirish, tahrirlash va statistika funksiyalari hali to'liq amalga oshirilmagan. Shu sababli ushbu TZ yakuniy talablarni belgilaydi; mavjud kodын төлөвийг бүрэн хэрэгжсэн гэж үзэхгүй.
+Loyiha katalog, ro'yxatdan o'tish/kirish, rolga mos konsol menyulari, kitob va kategoriya boshqaruvi, kitob berish-qaytarish, foydalanuvchi holatini boshqarish hamda hisobotlarni o'z ichiga oladi. Ishga tushirish va PostgreSQL sozlamalari `README.md` faylida keltirilgan. Joriy modelda har bir kitob bitta nusxa deb hisoblanadi.
 

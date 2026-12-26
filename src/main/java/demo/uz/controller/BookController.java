@@ -3,14 +3,12 @@ package demo.uz.controller;
 
 import demo.uz.conteiner.ComponentContainer;
 import demo.uz.dto.Book;
+import demo.uz.dto.Category;
 import demo.uz.service.BookService;
+import demo.uz.service.CategoryService;
+import demo.uz.service.TakenBookService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
-
-import java.time.LocalDate;
-
-
 
 @Controller
 public class BookController {
@@ -18,6 +16,10 @@ public class BookController {
     private ComponentContainer componentContainer;
     @Autowired
     private BookService bookService;
+    @Autowired
+    private CategoryService categoryService;
+    @Autowired
+    private TakenBookService takenBookService;
 
     public void bookList() {
         System.out.println("---- Kitoblar ro'yxati ----");
@@ -26,84 +28,91 @@ public class BookController {
 
     public void start() {
             boolean loop = true;
-            System.out.println("Welcome book  controller");
+            System.out.println("*** Kitoblarni boshqarish ***");
             while (loop) {
                 showMain();
-                int action = getAction();
+                int action = componentContainer.readInt("Amal: ");
                 switch (action) {
                     case 1:
                         bookList();
                         break;
                     case 2:
-
+                        search();
                         break;
                     case 3:
                         addBook();
 
                         break;
                     case 4:
-                        //
+                        editBook();
                         break;
                     case 5:
+                        deleteBook();
+                        break;
+                    case 6:
+                        takenBookService.showLoans(takenBookService.activeLoans());
+                        break;
+                    case 7:
+                        takenBookService.showLoans(takenBookService.allHistory());
                         break;
                     case 0:
                         loop = false;
                         break;
                     default:
-                        System.out.println(" not Enter local bre !");
+                        System.out.println("Noto'g'ri amal.");
                 }
             }
         }
 
     private void addBook() {
 
-        System.out.print("Enter title : ");
-        String title = componentContainer.getScannerTxt().nextLine();
-
-        System.out.print("Enter author : ");
-        String author = componentContainer.getScannerTxt().nextLine();
-
-        System.out.print("Enter category : ");
-        Integer  categoryId  = componentContainer.getScannerNumber().nextInt();
-
-        System.out.print("Enter availbleDays :");
-        Integer availableDay = componentContainer.getScannerNumber().nextInt();
-
-        System.out.print("Enter publishDate(yyyy-MM-dd) : ");
-        String publish_data = componentContainer.getScannerTxt().nextLine();
-
         Book book = new Book();
-        book.setTitle(title);
-        book.setAuthor(author);
-        book.setCategoryId(categoryId);
-        book.setAvailableDay(availableDay);
-        book.setLocalDate(LocalDate.parse(publish_data));
+        readBookFields(book);
         bookService.add(book);
     }
 
+    private void editBook() {
+        bookList();
+        int id = componentContainer.readInt("Tahrirlanadigan kitob ID: ");
+        Book book = bookService.getById(id);
+        if (book == null) {
+            System.out.println("Faol kitob topilmadi.");
+            return;
+        }
+        book.setId(id);
+        readBookFields(book);
+        bookService.update(book);
+    }
+
+    private void readBookFields(Book book) {
+        book.setTitle(componentContainer.readLine("Kitob nomi: "));
+        book.setAuthor(componentContainer.readLine("Muallif: "));
+        for (Category category : categoryService.getAll()) {
+            System.out.println(category.getId() + ". " + category.getTitle());
+        }
+        book.setCategoryId(componentContainer.readInt("Kategoriya ID: "));
+        book.setAvailableDay(componentContainer.readInt("Berish muddati (kun): "));
+        book.setPublishDate(componentContainer.readDate("Nashr sanasi (yyyy-MM-dd): "));
+    }
+
+    private void deleteBook() {
+        int id = componentContainer.readInt("O'chiriladigan kitob ID: ");
+        bookService.delete(id);
+    }
+
     public  void showMain() {
-        System.out.println("***  Book   ***");
-        System.out.println("1. Book List  ");
-        System.out.println("2. Search ");
-        System.out.println("3. Add book  ");
-        System.out.println("4. Remove book  ");
-        System.out.println("5. Books on hand  ");
-        System.out.println("6. Book history ");
-        System.out.println("7. Best books ");
-        System.out.println("0. Exit ");
+        System.out.println("1. Ro'yxat  2. Qidirish  3. Yangi kitob  4. Tahrirlash");
+        System.out.println("5. Katalogdan olib tashlash  6. Hozirgi berishlar  7. Berishlar tarixi  0. Orqaga");
     }
 
     public  int getAction(){
-            System.out.println("Enter action :");
-            return componentContainer.getScannerNumber().nextInt();
+            return componentContainer.readInt("Amal: ");
         }
 
 
     public void search(){
-        System.out.println("Enter query :");
-        String query = componentContainer.getScannerTxt().nextLine();
-
-        bookService.search(query);
+        String query = componentContainer.readLine("Qidiruv so'zi: ");
+        bookService.showBooks(bookService.search(query));
 
     }
 

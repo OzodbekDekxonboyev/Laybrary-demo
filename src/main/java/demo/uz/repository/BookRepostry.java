@@ -3,14 +3,13 @@ package demo.uz.repository;
 import demo.uz.dto.Book;
 import demo.uz.dto.Category;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.PreparedStatementSetter;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
-import java.sql.*;
-import java.util.LinkedList;
+import java.sql.Date;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.List;
 @Repository
 public class BookRepostry {
@@ -18,124 +17,67 @@ public class BookRepostry {
     private JdbcTemplate jdbcTemplate;
 
     public int save(Book book){
-        int effectedRows ;
         String sql = "insert into book ( title ,  author, category_id , publish_data , available_day , created_data,visible ) values " +
                 "(?,?,?,?,?,?,?)";
-        Connection connection = ConnectionRepository.getConnection();
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            preparedStatement.setString(1,book.getTitle());
-            preparedStatement.setString(2, book.getAuthor());
-            preparedStatement.setInt(3,book.getCategoryId());
-            preparedStatement.setDate(4, Date.valueOf(book.getPublishDate()));
-            preparedStatement.setInt(5,book.getAvailableDay());
-            preparedStatement.setTimestamp(6,Timestamp.valueOf(book.getCreatedDate()));
-            preparedStatement.setBoolean(7,book.getisVisible());
-            effectedRows = preparedStatement.executeUpdate();
-
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        finally {
-            try {
-                connection.close();
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        return effectedRows;
+        return jdbcTemplate.update(sql, book.getTitle(), book.getAuthor(), book.getCategoryId(),
+                Date.valueOf(book.getPublishDate()), book.getAvailableDay(), Timestamp.valueOf(book.getCreatedDate()),
+                book.isVisible());
     }
 
     public List<Book> getAll(){
-        Connection connection = ConnectionRepository.getConnection();
-        List<Book>  bookList = new LinkedList<>();
-        String sql = "select b.*, c.title as category_name " +
-                " from book as b  " +
-                " inner join category as c on  c.id=b.category_id " +
-                " where b.visible = true order by b. id asc ";
-        try {
-            PreparedStatement preparedStatement=connection.prepareStatement("select b.*, c.title as category_name " +
-                    " from book as b  " +
-                    " inner join category as c on  c.id=b.category_id " +
-                    " where b.visible = true order by b. id asc ");
-
-            ResultSet resultSet = preparedStatement.executeQuery();
-            while (resultSet.next()){
-                Book book = new Book();
-                book.setId(resultSet.getInt("id"));
-                book.setTitle(resultSet.getString("title"));
-                book.setAuthor(resultSet.getString("author"));
-                book.setLocalDate(resultSet.getDate("publish_data").toLocalDate());
-                book.setAvailableDay(resultSet.getInt("available_day"));
-                book.setCreatedDate(resultSet.getTimestamp("created_data").toLocalDateTime());
-                book.setVisible(resultSet.getBoolean("visible"));
-
-                Category category = new Category();
-                category.setId(resultSet.getInt("category_id"));
-                category.setTitle(resultSet.getString("category_name"));
-                book.setCategory(category);
-
-                bookList.add(book);
-            }
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        } finally {
-            try {
-                connection.close();
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        return bookList;
-
+        return jdbcTemplate.query(selectSql() + " where b.visible=true and c.visible=true order by b.id",
+                this::mapBook);
     }
 
     public List<Book> search(String query){
+        String pattern = "%" + query.trim().toLowerCase(java.util.Locale.ROOT) + "%";
+        return jdbcTemplate.query(selectSql() +
+                        " where b.visible=true and c.visible=true and (lower(b.title) like ? or lower(b.author) like ?) order by b.id",
+                this::mapBook, pattern, pattern);
+    }
 
-        Connection connection = ConnectionRepository.getConnection();
-        List<Book> bookList = new LinkedList<>();
-        try {
-            PreparedStatement preparedStatement=connection.prepareStatement("select b.*, c.title as category_name " +
-                    " from book as b  " +
-                    " inner join category as c on  c.id=b.category_id  " +
-                    " where lower(title) like ? or lower(author) like ? and " +
-                    " b.visible = true order by b. id asc ");
-            String title = "%"+query.toLowerCase()+"%";
-            preparedStatement.setString(1,title);
-            preparedStatement.setString(2,title);
-            ResultSet resultSet = preparedStatement.executeQuery();
-            while (resultSet.next()){
-                Book book = new Book();
-                book.setId(resultSet.getInt("id"));
-                book.setTitle(resultSet.getString("title"));
-                book.setAuthor(resultSet.getString("author"));
-                book.setLocalDate(resultSet.getDate("publish_data").toLocalDate());
-                book.setAvailableDay(resultSet.getInt("available_day"));
-                book.setCreatedDate(resultSet.getTimestamp("created_data").toLocalDateTime());
-                book.setVisible(resultSet.getBoolean("visible"));
-//                book.setCategoryId(resultSet.getInt("category_id"));
+    public List<Book> getByCategory(Integer categoryId) {
+        return jdbcTemplate.query(selectSql() + " where b.visible=true and c.visible=true and b.category_id=? order by b.title",
+                this::mapBook, categoryId);
+    }
 
-                Category category = new Category();
-                category.setId(resultSet.getInt("category_id"));
-                category.setTitle(resultSet.getString("category_name"));
-                book.setCategory(category);
+    public Book getById(Integer id) {
+        List<Book> books = jdbcTemplate.query(selectSql() + " where b.id=? and b.visible=true and c.visible=true",
+                this::mapBook, id);
+        return books.isEmpty() ? null : books.get(0);
+    }
 
-                bookList.add(book);
-            }
+    public int update(Book book) {
+        return jdbcTemplate.update("update book set title=?, author=?, category_id=?, publish_data=?, available_day=? where id=? and visible=true",
+                book.getTitle(), book.getAuthor(), book.getCategoryId(), Date.valueOf(book.getPublishDate()),
+                book.getAvailableDay(), book.getId());
+    }
 
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        } finally {
-            try {
-                connection.close();
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        return bookList;
+    public int delete(Integer bookId) {
+        return jdbcTemplate.update("update book set visible=false where id=? and visible=true", bookId);
+    }
 
+    private String selectSql() {
+        return "select b.*, c.title as category_name from book b join category c on c.id=b.category_id";
+    }
+
+    private Book mapBook(ResultSet rs, int rowNum) throws SQLException {
+        Book book = new Book();
+        book.setId(rs.getInt("id"));
+        book.setTitle(rs.getString("title"));
+        book.setAuthor(rs.getString("author"));
+        book.setCategoryId(rs.getInt("category_id"));
+        Date publishDate = rs.getDate("publish_data");
+        book.setPublishDate(publishDate == null ? null : publishDate.toLocalDate());
+        book.setAvailableDay(rs.getInt("available_day"));
+        Timestamp created = rs.getTimestamp("created_data");
+        book.setCreatedDate(created == null ? null : created.toLocalDateTime());
+        book.setVisible(rs.getBoolean("visible"));
+        Category category = new Category();
+        category.setId(rs.getInt("category_id"));
+        category.setTitle(rs.getString("category_name"));
+        book.setCategory(category);
+        return book;
     }
 }
 

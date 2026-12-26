@@ -5,7 +5,6 @@ import demo.uz.dto.Category;
 import demo.uz.repository.BookRepostry;
 import demo.uz.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -41,46 +40,77 @@ public class BookService {
 
     public boolean isValide(Book book){
         if(book.getTitle()==null || book.getTitle().isBlank()||book.getTitle().trim().length()<3){
-            System.out.println(" Title required ");
+            System.out.println("Kitob nomi kamida 3 ta belgidan iborat bo'lishi kerak.");
             return false;
         }
-        if (book.getAuthor()==null || book.getAuthor().isBlank() || book.getAuthor().length()<3){
-            System.out.println(" Author required ");
+        if (book.getTitle().trim().length() > 200 || book.getAuthor()==null || book.getAuthor().isBlank()
+                || book.getAuthor().trim().length()<2 || book.getAuthor().trim().length() > 150){
+            System.out.println("Muallif ma'lumotini tekshiring (2-150 belgi).");
             return false;
         }
-        if(book.getAvailableDay() ==null || book.getAvailableDay()<=0){
-            System.out.println(" Berilishi kk bo'lgn kunni ayting ");
+        if (book.getCategoryId() == null || book.getPublishDate() == null || book.getPublishDate().isAfter(java.time.LocalDate.now())) {
+            System.out.println("Kategoriya va to'g'ri nashr sanasini kiriting.");
+            return false;
+        }
+        if(book.getAvailableDay() ==null || book.getAvailableDay()<=0 || book.getAvailableDay() > 365){
+            System.out.println("Berish muddati 1 dan 365 kungacha bo'lishi kerak.");
             return false;
         }
         return true;
     }
 
-    public  void all(){
-        List<Book> bookList = bookRepository.getAll();
-        System.out.printf("-------------------------------------------------------------------%n");
-        System.out.printf("                               Book list                        %n");
-        System.out.printf("-------------------------------------------------------------------%n");
-        System.out.printf("| %-4s | %-20s | %-15s | %-15s |%n", "Id", "Title", "Author", "Category name");
-        System.out.printf("-------------------------------------------------------------------%n");
-        bookList.forEach(book -> {
-            System.out.printf("| %-4d | %-20s | %-15s | %-15s |%n", book.getId(), book.getTitle(), book.getAuthor(), book.getCategory().getTitle());
-        });
-        System.out.printf("-------------------------------------------------------------------%n");
+    public List<Book> getAll() {
+        return bookRepository.getAll();
     }
 
-    public  void search(String query ){
-        List<Book> bookList = bookRepository.search(query);
-        bookList.forEach(book -> {
-            System.out.println(book.getId()+" | "+book.getAuthor()+" | "+book.getTitle()+" | "+book.getCategory().getTitle());
-        });
+    public List<Book> search(String query) {
+        return bookRepository.search(query);
+    }
+
+    public List<Book> byCategory(Integer categoryId) {
+        return bookRepository.getByCategory(categoryId);
+    }
+
+    public Book getById(Integer id) {
+        return bookRepository.getById(id);
+    }
+
+    public boolean update(Book book) {
+        if (book.getId() == null || !isValide(book) || categoryRepository.getByid(book.getCategoryId()) == null) {
+            System.out.println("Kitob ma'lumotlari yoki kategoriyasi noto'g'ri.");
+            return false;
+        }
+        boolean updated = bookRepository.update(book) == 1;
+        System.out.println(updated ? "Kitob ma'lumotlari saqlandi." : "Kitob topilmadi yoki tahrirlanmadi.");
+        return updated;
+    }
+
+    public void all() {
+        showBooks(bookRepository.getAll());
+    }
+
+    public void showBooks(List<Book> books) {
+        if (books.isEmpty()) {
+            System.out.println("Kitoblar topilmadi.");
+            return;
+        }
+        System.out.printf("%-5s %-30s %-24s %-20s %-8s%n", "ID", "Nomi", "Muallif", "Kategoriya", "Kun");
+        for (Book book : books) {
+            System.out.printf("%-5d %-30s %-24s %-20s %-8d%n", book.getId(), shortText(book.getTitle(), 30),
+                    shortText(book.getAuthor(), 24), shortText(book.getCategory().getTitle(), 20), book.getAvailableDay());
+        }
+    }
+
+    private String shortText(String value, int maxLength) {
+        return value.length() <= maxLength ? value : value.substring(0, maxLength - 1) + "…";
     }
 
     public void delete(Integer bookId) {
         int effectedRows = bookRepository.delete(bookId);
         if (effectedRows == 1) {
-            System.out.println("Book deleted");
+            System.out.println("Kitob katalogdan olib tashlandi.");
         } else {
-            System.out.println("Book not deleted");
+            System.out.println("Faol kitob topilmadi.");
         }
     }
 
