@@ -14,17 +14,17 @@ public class CategoryService {
     @Autowired
     private CategoryRepository categoryRepository;
 
-    public void create(Category category){
+    public boolean create(Category category){
 
         if (!chasking(category)){
             System.out.println("Kategoriya nomi 3-100 belgi bo'lishi kerak.");
-            return;
+            return false;
         }
         category.setTitle(category.getTitle().trim());
         Category exsist = categoryRepository.getByCategory(category.getTitle());
         if (exsist!=null){
             System.out.println("Bunday kategoriya nomi allaqachon mavjud.");
-            return;
+            return false;
         }
 
         category.setCreatedData(LocalDateTime.now());
@@ -32,8 +32,10 @@ public class CategoryService {
         try {
             int effectedRows = categoryRepository.save(category);
             System.out.println(effectedRows == 1 ? "Kategoriya yaratildi." : "Kategoriya yaratilmadi.");
+            return effectedRows == 1;
         } catch (DataIntegrityViolationException e) {
             System.out.println("Bu kategoriya nomi allaqachon mavjud.");
+            return false;
         }
 
 
@@ -66,13 +68,14 @@ public class CategoryService {
         }
     }
 
-    public void delete(Integer id) {
+    public boolean delete(Integer id) {
         int effectedRows =  categoryRepository.deleteCategory(id);
         if(effectedRows!=0){
             System.out.println("Kategoriya katalogdan olib tashlandi.");
         }else {
             System.out.println("Faol kategoriya topilmadi.");
         }
+        return effectedRows != 0;
     }
 
     public void setCategoryRepository(CategoryRepository categoryRepository) {

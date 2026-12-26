@@ -17,20 +17,20 @@ public class BookService {
     @Autowired
     private BookRepostry bookRepository;
 
-    public void add(Book book) {
+    public boolean add(Book book) {
         if (book == null) {
             System.out.println("Kitob ma'lumotlari talab qilinadi.");
-            return;
+            return false;
         }
         book.setTitle(book.getTitle() == null ? null : book.getTitle().trim());
         book.setAuthor(book.getAuthor() == null ? null : book.getAuthor().trim());
         if (!isValide(book)) {
-            return;
+            return false;
         }
         Category category = categoryRepository.getByid(book.getCategoryId());
         if (category == null){
             System.out.println(" Bunday kategorya mavjud emas !");
-            return;
+            return false;
         }
         book.setCreatedDate(LocalDateTime.now());
         book.setVisible(true);
@@ -41,6 +41,7 @@ public class BookService {
         }else {
             System.out.println(" Book qo'shilmadi ");
         }
+        return effectedRows == 1;
 
     }
 
@@ -117,13 +118,14 @@ public class BookService {
         return value.length() <= maxLength ? value : value.substring(0, maxLength - 1) + "…";
     }
 
-    public void delete(Integer bookId) {
+    public boolean delete(Integer bookId) {
         int effectedRows = bookRepository.delete(bookId);
         if (effectedRows == 1) {
             System.out.println("Kitob katalogdan olib tashlandi.");
         } else {
             System.out.println("Faol kitob topilmadi.");
         }
+        return effectedRows == 1;
     }
 
 }
